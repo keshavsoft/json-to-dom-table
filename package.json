@@ -1,6 +1,6 @@
 {
   "name": "json-to-dom-table",
-  "version": "17.1.1",
+  "version": "18.1.1",
   "description": "Standalone, config-driven Table renderer built on top of json-to-dom",
   "type": "module",
   "main": "src/index.js",
@@ -32,6 +32,14 @@
   "author": "KeshavSoft",
   "license": "MIT",
   "dependencies": {
+    "@keshavsoft/json-to-tag": "^1.13.1",
+    "declarative-spec": "^1.4.1",
+    "dom-primitive-bindings": "^1.7.3",
+    "dom-primitive-engine": "^1.19.1",
+    "json-renderers-build-table": "^1.63.1",
+    "json-transformer-funcs-two-dimensions": "^1.10.1"
+  },
+  "dependencies1": {
     "@keshavsoft/json-to-tag": "file:../keshavsoft-json-to-tag",
     "declarative-spec": "^1.4.1",
     "dom-primitive-bindings": "file:../dom-primitive-bindings",
