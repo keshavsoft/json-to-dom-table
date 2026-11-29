@@ -7,8 +7,8 @@ var e = Object.defineProperty, t = (t, n) => {
 	});
 	return n || e(r, Symbol.toStringTag, { value: "Module" }), r;
 }, n = {
-	version: "1.19.0",
-	description: "Instruction-driven Table using dom-primitive-bindings, dom-primitive-controller, and dom-primitive-engine"
+	version: "1.20.0",
+	description: "Folder-driven Table implementation using declarative event bindings, control identification, and DOM traversal"
 }, r = (e) => {
 	typeof globalThis < "u" && e && (globalThis.ks ??= {}, globalThis.ks.jsonToDom ??= {}, globalThis.ks.jsonToDom.table ??= {}, globalThis.ks.jsonToDom.table.class ??= {
 		meta: n,
@@ -2282,7 +2282,7 @@ var Ye = class extends SyntaxError {
 };
 function Xe(e, t) {
 	t = t === void 0 ? {} : t;
-	let n = {}, r = t.grammarSource, i = { jsonpath: zr }, a = zr, o = "length", s = "count", c = "match", l = "search", u = "value", d = "subsetof", f = "anyof", p = "noneof", m = "sizeof", ee = "size", h = "empty", te = "true", ne = "false", g = "null", re = /^[,\]]/, _ = /^[+\-]/, v = /^[*\/]/, ie = /^[a-zA-Z_]/, ae = /^[\x80-\uFFFF_]/, oe = /^[a-zA-Z0-9_]/, se = /^[0-9@$\-]/, ce = /^[^\/\\]/, le = /^[gimsuy]/, ue = /^[a-zA-Z_\x80-\uD7FF\uE000-\uFFFF]/, de = /^[\uD800-\uDBFF]/, fe = /^[\uDC00-\uDFFF]/, y = /^[0-9]/, pe = /^[1-9]/, b = /^[eE]/, me = /^["\\]/, he = /^['\\]/, ge = /^[ -\uD7FF\uE000-\uFFFF]/, _e = /^[dD]/, ve = /^[89abAB]/, ye = /^[c-fC-F]/, be = /^[0-9a-fA-F]/, xe = /^[ \t\n\r]/, Se = G([",", "]"], !1, !1, !1), x = W("length", !1), Ce = W("count", !1), we = W("match", !1), Te = W("search", !1), Ee = W("value", !1), De = G(["+", "-"], !1, !1, !1), Oe = G(["*", "/"], !1, !1, !1), ke = q("string"), Ae = G([
+	let n = {}, r = t.grammarSource, i = { jsonpath: zr }, a = zr, o = "length", s = "count", c = "match", l = "search", u = "value", d = "subsetof", f = "anyof", p = "noneof", m = "sizeof", ee = "size", h = "empty", te = "true", ne = "false", g = "null", re = /^[,\]]/, _ = /^[+\-]/, v = /^[*\/]/, ie = /^[a-zA-Z_]/, ae = /^[\x80-\uFFFF_]/, oe = /^[a-zA-Z0-9_]/, se = /^[0-9@$\-]/, ce = /^[^\/\\]/, le = /^[gimsuy]/, ue = /^[a-zA-Z_\x80-\uD7FF\uE000-\uFFFF]/, de = /^[\uD800-\uDBFF]/, fe = /^[\uDC00-\uDFFF]/, y = /^[0-9]/, pe = /^[1-9]/, b = /^[eE]/, me = /^["\\]/, he = /^['\\]/, ge = /^[ -\uD7FF\uE000-\uFFFF]/, _e = /^[dD]/, ve = /^[89abAB]/, ye = /^[c-fC-F]/, be = /^[0-9a-fA-F]/, xe = /^[ \t\n\r]/, Se = G([",", "]"], !1, !1, !1), x = W("length", !1), Ce = W("count", !1), we = W("match", !1), Te = W("search", !1), Ee = W("value", !1), De = G(["+", "-"], !1, !1, !1), Oe = G(["*", "/"], !1, !1, !1), ke = Fr("string"), Ae = G([
 		["a", "z"],
 		["A", "Z"],
 		"_"
@@ -2296,7 +2296,7 @@ function Xe(e, t) {
 		"@",
 		"$",
 		"-"
-	], !1, !1, !1), Fe = W("$", !1), Ie = W("@", !1), Le = W("..", !1), S = W(".", !1), C = W("*", !1), Re = W("&&", !1), ze = W("||", !1), w = W("!", !1), Be = W("==", !1), Ve = W("!=", !1), He = W(">=", !1), T = W(">", !1), E = W("<=", !1), Ue = W("<", !1), D = W("=~", !1), We = W("in", !1), O = W("nin", !1), k = W("subsetof", !1), A = W("anyof", !1), Ge = W("noneof", !1), j = W("sizeof", !1), Xe = W("size", !1), Ze = W("empty", !1), Qe = W("true", !1), M = W("false", !1), $e = W("null", !1), et = W("{", !1), tt = W("}", !1), nt = W("[", !1), rt = W("]", !1), it = W(":", !1), at = W(",", !1), ot = W("(", !1), st = W(")", !1), ct = W("?", !1), lt = q("regex"), ut = W("/", !1), dt = G(["/", "\\"], !0, !1, !1), N = W("\\", !1), ft = K(), pt = G([
+	], !1, !1, !1), Fe = W("$", !1), Ie = W("@", !1), Le = W("..", !1), S = W(".", !1), C = W("*", !1), Re = W("&&", !1), ze = W("||", !1), w = W("!", !1), Be = W("==", !1), Ve = W("!=", !1), He = W(">=", !1), T = W(">", !1), E = W("<=", !1), Ue = W("<", !1), D = W("=~", !1), We = W("in", !1), O = W("nin", !1), k = W("subsetof", !1), A = W("anyof", !1), Ge = W("noneof", !1), j = W("sizeof", !1), Xe = W("size", !1), Ze = W("empty", !1), Qe = W("true", !1), M = W("false", !1), $e = W("null", !1), et = W("{", !1), tt = W("}", !1), nt = W("[", !1), rt = W("]", !1), it = W(":", !1), at = W(",", !1), ot = W("(", !1), st = W(")", !1), ct = W("?", !1), lt = Fr("regex"), ut = W("/", !1), dt = G(["/", "\\"], !0, !1, !1), N = W("\\", !1), ft = Pr(), pt = G([
 		"g",
 		"i",
 		"m",
@@ -2309,7 +2309,7 @@ function Xe(e, t) {
 		"_",
 		["", "퟿"],
 		["", "￿"]
-	], !1, !1, !1), ht = G([["\ud800", "\udbff"]], !1, !1, !1), gt = G([["\udc00", "\udfff"]], !1, !1, !1), P = G([["0", "9"]], !1, !1, !1), _t = q("number"), F = W("0", !1), vt = G([["1", "9"]], !1, !1, !1), yt = q("integer"), bt = G(["e", "E"], !1, !1, !1), xt = W("\"", !1), St = W("'", !1), Ct = G(["\"", "\\"], !1, !1, !1), wt = G(["'", "\\"], !1, !1, !1), Tt = G([[" ", "퟿"], ["", "￿"]], !1, !1, !1), Et = W("b", !1), Dt = W("f", !1), Ot = W("n", !1), kt = W("r", !1), At = W("t", !1), jt = W("u", !1), Mt = G(["d", "D"], !1, !1, !1), Nt = G([
+	], !1, !1, !1), ht = G([["\ud800", "\udbff"]], !1, !1, !1), gt = G([["\udc00", "\udfff"]], !1, !1, !1), P = G([["0", "9"]], !1, !1, !1), _t = Fr("number"), F = W("0", !1), vt = G([["1", "9"]], !1, !1, !1), yt = Fr("integer"), bt = G(["e", "E"], !1, !1, !1), xt = W("\"", !1), St = W("'", !1), Ct = G(["\"", "\\"], !1, !1, !1), wt = G(["'", "\\"], !1, !1, !1), Tt = G([[" ", "퟿"], ["", "￿"]], !1, !1, !1), Et = W("b", !1), Dt = W("f", !1), Ot = W("n", !1), kt = W("r", !1), At = W("t", !1), jt = W("u", !1), Mt = G(["d", "D"], !1, !1, !1), Nt = G([
 		"8",
 		"9",
 		"a",
@@ -2787,7 +2787,7 @@ function Xe(e, t) {
 	let R = t.peg$currPos | 0, z = R, B = [{
 		line: 1,
 		column: 1
-	}], V = R, kr = t.peg$maxFailExpected || [], H = t.peg$silentFails | 0, U = /* @__PURE__ */ new Map(), Ar;
+	}], V = R, kr = t.peg$maxFailExpected || [], H = t.peg$silentFails | 0, Ar = /* @__PURE__ */ new Map(), U;
 	if (t.startRule) {
 		if (!(t.startRule in i)) throw Error("Can't start parsing from rule \"" + t.startRule + "\".");
 		a = i[t.startRule];
@@ -2818,19 +2818,19 @@ function Xe(e, t) {
 			unicode: r
 		};
 	}
-	function K() {
+	function Pr() {
 		return { type: "any" };
 	}
-	function Pr() {
+	function K() {
 		return { type: "end" };
 	}
-	function q(e) {
+	function Fr(e) {
 		return {
 			type: "other",
 			description: e
 		};
 	}
-	function Fr(t) {
+	function q(t) {
 		let n = B[t], r;
 		if (n) return n;
 		if (t >= B.length) r = B.length - 1;
@@ -2842,7 +2842,7 @@ function Xe(e, t) {
 		return B[t] = n, n;
 	}
 	function Ir(e, t, n) {
-		let i = Fr(e), a = Fr(t), o = {
+		let i = q(e), a = q(t), o = {
 			source: r,
 			start: {
 				offset: e,
@@ -2922,7 +2922,7 @@ function Xe(e, t) {
 		return t = R, r = ta(), r === n ? (R = t, t = n) : ($(), i = $i(), i === n ? (R = t, t = n) : ($(), a = Y(), a === n ? (R = t, t = n) : ($(), o = ea(), o === n ? (R = t, t = n) : (s = R, H++, c = R, l = $(), u = e.charAt(R), re.test(u) ? R++ : (u = n, H === 0 && J(Se)), u === n ? (R = c, c = n) : (l = [l, u], c = l), H--, c === n ? s = n : (R = s, s = void 0), s === n ? (R = t, t = n) : (z = t, t = Xt(a)))))), t === n && (t = R, r = ta(), r === n ? (R = t, t = n) : ($(), i = Y(), i === n ? (R = t, t = n) : (z = t, t = Zt(i)))), t;
 	}
 	function Y() {
-		let e, t, r, i, a, o, s, c, l = R * 91 + 10, u = U.get(l);
+		let e, t, r, i, a, o, s, c, l = R * 91 + 10, u = Ar.get(l);
 		if (u) return R = u.nextPos, u.result;
 		if (e = R, t = Yr(), t !== n) {
 			for (r = [], i = R, a = $(), o = Oi(), o === n ? (R = i, i = n) : (s = $(), c = Yr(), c === n ? (R = i, i = n) : (a = [
@@ -2938,7 +2938,7 @@ function Xe(e, t) {
 			], i = a));
 			z = e, e = Qt(t, r);
 		} else R = e, e = n;
-		return U.set(l, {
+		return Ar.set(l, {
 			nextPos: R,
 			result: e
 		}), e;
@@ -3012,7 +3012,7 @@ function Xe(e, t) {
 		return e = ai(), e === n && (e = pi()), e;
 	}
 	function ai() {
-		let t, r, i, a, o, s, c, l, u = R * 91 + 21, d = U.get(u);
+		let t, r, i, a, o, s, c, l, u = R * 91 + 21, d = Ar.get(u);
 		if (d) return R = d.nextPos, d.result;
 		if (t = R, r = oi(), r !== n) {
 			for (i = [], a = R, o = $(), s = e.charAt(R), _.test(s) ? R++ : (s = n, H === 0 && J(De)), s === n ? (R = a, a = n) : (c = $(), l = oi(), l === n ? (R = a, a = n) : (o = [
@@ -3028,7 +3028,7 @@ function Xe(e, t) {
 			], a = o));
 			z = t, t = L(r, i);
 		} else R = t, t = n;
-		return U.set(u, {
+		return Ar.set(u, {
 			nextPos: R,
 			result: t
 		}), t;
@@ -3435,13 +3435,13 @@ function Xe(e, t) {
 	function _a(e) {
 		return e.length > 1e3 && Mr("Member name too long (maximum 1000 characters)"), e;
 	}
-	Ar = a();
-	let va = Ar !== n && R === e.length;
+	U = a();
+	let va = U !== n && R === e.length;
 	function ya() {
-		throw Ar !== n && R < e.length && J(Pr()), Rr(kr, V < e.length ? Nr(V) : null, V < e.length ? Ir(V, V + 1) : Ir(V, V));
+		throw U !== n && R < e.length && J(K()), Rr(kr, V < e.length ? Nr(V) : null, V < e.length ? Ir(V, V + 1) : Ir(V, V));
 	}
 	if (t.peg$library) return {
-		peg$result: Ar,
+		peg$result: U,
 		peg$currPos: R,
 		peg$FAILED: n,
 		peg$maxFailExpected: kr,
@@ -3449,7 +3449,7 @@ function Xe(e, t) {
 		peg$success: va,
 		peg$throw: va ? void 0 : ya
 	};
-	if (va) return Ar;
+	if (va) return U;
 	ya();
 }
 var Ze = /* @__PURE__ */ new Set([
@@ -5171,16 +5171,20 @@ Zn({
 	sampleBindings: _r,
 	sampleActions: vr
 });
-// node_modules/dom-primitive-controller/src/v1/register/meta.js
-var Sr = {
+// src/v20/container/input/bindings.json
+var Sr = [{
+	event: "input",
+	selector: "*",
+	action: "onInput"
+}], Cr = {
 	name: "dom-primitive-controller",
 	version: "1.0.0"
-}, Cr = (e) => {
+}, wr = (e) => {
 	e && typeof globalThis < "u" && (globalThis.ks ??= {}, globalThis.ks.domPrimitive ??= {}, globalThis.ks.domPrimitive.controller = {
-		meta: Sr,
+		meta: Cr,
 		identifyControl: e
 	});
-}, wr = (e, t) => {
+}, Tr = (e, t) => {
 	if (!e || typeof e != "object") throw TypeError("event must be a browser event.");
 	if (!e.target || typeof e.target != "object") throw TypeError("event.target must be a DOM element.");
 	if (!Array.isArray(t) || t.length === 0) throw TypeError("instructions must be a non-empty array.");
@@ -5188,20 +5192,20 @@ var Sr = {
 		event: e,
 		instructions: t
 	};
-}, Tr = {
+}, Er = {
 	version: "1.19.1",
 	name: "dom-primitive-engine"
-}, Er = (e) => {
+}, Dr = (e) => {
 	e && typeof globalThis < "u" && (globalThis.ks ??= {}, globalThis.ks.domPrimitive ??= {}, globalThis.ks.domPrimitive.engine = {
-		meta: Tr,
+		meta: Er,
 		runInstructions: e
 	});
-}, Dr = ({ element: e, previousResult: t, instruction: n, clientData: r }) => {
+}, Or = ({ element: e, previousResult: t, instruction: n, clientData: r }) => {
 	let i = n.sourcePath.fileName;
 	if (i === "root") return e;
 	if (i === "previous") return t;
 	if (i === "clientData") return r;
-}, Or = (e, t) => {
+}, R = (e, t) => {
 	let n = e.arguments ?? {}, r = n.columns ?? t.columns, i = n.options ?? t.options, a = n.data ?? t.data;
 	return {
 		...n,
@@ -5209,43 +5213,43 @@ var Sr = {
 		options: i,
 		data: a
 	};
-}, R = ({ element: e, previousResult: t, instruction: n, clientData: r, operations: i }) => {
-	let a = Dr({
+}, z = ({ element: e, previousResult: t, instruction: n, clientData: r, operations: i }) => {
+	let a = Or({
 		element: e,
 		previousResult: t,
 		instruction: n,
 		clientData: r
-	}), o = Or(n, r), s = i[n.func] ?? r[n.func] ?? r?.functions?.[n.func];
+	}), o = R(n, r), s = i[n.func] ?? r[n.func] ?? r?.functions?.[n.func];
 	if (typeof s != "function") throw TypeError(`Unknown primitive operation: "${n.func}"`);
 	return s(a, o, r);
-}, z = (e, t, n) => {
-	let r = e, i = t.selector;
-	return r.closest(i);
 }, B = (e, t, n) => {
 	let r = e, i = t.selector;
-	return !r || typeof r.querySelector != "function" ? null : r.querySelector(i);
+	return r.closest(i);
 }, V = (e, t, n) => {
 	let r = e, i = t.selector;
+	return !r || typeof r.querySelector != "function" ? null : r.querySelector(i);
+}, kr = (e, t, n) => {
+	let r = e, i = t.selector;
 	return Array.from(r.querySelectorAll(i));
-}, kr = /* @__PURE__ */ t({
-	closest: () => z,
-	querySelector: () => B,
-	querySelectorAll: () => V
-}), H = (e, t, n) => {
+}, H = /* @__PURE__ */ t({
+	closest: () => B,
+	querySelector: () => V,
+	querySelectorAll: () => kr
+}), Ar = (e, t, n) => {
 	let r = e, i = t.trim ?? !0, a = r.textContent ?? "";
 	return i ? a.trim() : a;
 }, U = (e, t, n) => {
 	let r = e, i = r.tagName?.toLowerCase(), a = r.type?.toLowerCase();
 	return a === "checkbox" ? r.checked ? r.value || !0 : !1 : a === "radio" ? r.checked ? r.value : void 0 : i === "select" && r.multiple ? Array.from(r.selectedOptions, (e) => e.value) : "value" in r && i !== "button" ? r.value : r.textContent?.trim() ?? "";
-}, Ar = (e, t, n) => {
+}, jr = (e, t, n) => {
 	let r = e, i = t.columns ?? n.columns ?? [], a = t.read ?? "text", o = {};
 	return r.forEach((e, t) => {
 		let r = i[t];
 		if (!r) return;
-		let s = a === "value" ? U(e, {}, n) : H(e, {}, n);
+		let s = a === "value" ? U(e, {}, n) : Ar(e, {}, n);
 		o[r] = s;
 	}), o;
-}, jr = (e, t, n) => {
+}, Mr = (e, t, n) => {
 	let r = e, i = {};
 	return r.forEach((e) => {
 		let t = e.name;
@@ -5253,36 +5257,36 @@ var Sr = {
 		let r = U(e, {}, n);
 		(e.type?.toLowerCase() !== "radio" || r !== void 0) && (Object.hasOwn(i, t) ? (Array.isArray(i[t]) || (i[t] = [i[t]]), i[t].push(r)) : i[t] = r);
 	}), i;
-}, Mr = /* @__PURE__ */ t({
-	mapNamedValues: () => jr,
-	mapValues: () => Ar,
-	readText: () => H,
+}, Nr = /* @__PURE__ */ t({
+	mapNamedValues: () => Mr,
+	mapValues: () => jr,
+	readText: () => Ar,
 	readValue: () => U
-}), Nr = (e, t, n) => {
+}), W = (e, t, n) => {
 	let r = t?.key ?? "Enter", i = e && typeof e == "object" && "key" in e ? e : t?.event ?? n?.event;
 	return !i || i.key !== r ? null : i.target ?? i.currentTarget ?? e;
-}, W = /* @__PURE__ */ t({ isKey: () => Nr }), G = {
-	...kr,
-	...Mr,
-	...W
+}, G = /* @__PURE__ */ t({ isKey: () => W }), Pr = {
+	...H,
+	...Nr,
+	...G
 }, K = (e, t, n = {}) => {
 	let r = e;
 	for (let i of t) {
 		if (r === null) return null;
-		r = R({
+		r = z({
 			element: e,
 			previousResult: r,
 			instruction: i,
 			clientData: n,
-			operations: G
+			operations: Pr
 		});
 	}
 	return r;
 };
 // node_modules/dom-primitive-engine/src/v19/index.js
-Er(K);
+Dr(K);
 // node_modules/dom-primitive-controller/src/v1/identifyControl/index.js
-var Pr = (e, t, n = {}) => {
+var Fr = (e, t, n = {}) => {
 	let r = {
 		event: e,
 		instructions: t
@@ -5291,16 +5295,12 @@ var Pr = (e, t, n = {}) => {
 	let o = e.currentTarget;
 	return o && typeof o.contains == "function" && !o.contains(a) ? null : a;
 }, q = (e, t, n = {}) => {
-	let r = wr(e, t);
-	return Pr(r.event, r.instructions, n);
+	let r = Tr(e, t);
+	return Fr(r.event, r.instructions, n);
 };
-Cr(q);
-// src/v19/container/input/bindings.json
-var Fr = [{
-	event: "input",
-	selector: "*",
-	action: "onInput"
-}], Ir = [{
+wr(q);
+// src/v20/container/input/search/controlInstructions.json
+var Ir = [{
 	narration: "Identify the search input that originated the input event.",
 	sourcePath: { fileName: "root" },
 	func: "closest",
@@ -5379,21 +5379,20 @@ var Fr = [{
 		t.replaceChildren(...n);
 	}
 	return a;
-}, Vr = ({ target: e, table: t }) => {
-	let n = K(e, J.readSearchValue) ?? "", r = K(e, J.findHelperBadge);
-	Br({
-		table: t,
-		targetTbody: K(e, J.findTableBody),
-		badge: r,
-		query: n
-	});
+}, Vr = ({ event: e, container: t, table: n }) => {
+	let r = q(e, Ir);
+	if (!r || !t.contains(r)) return !1;
+	let i = K(r, J.readSearchValue) ?? "", a = K(r, J.findHelperBadge);
+	return Br({
+		table: n,
+		targetTbody: K(r, J.findTableBody),
+		badge: a,
+		query: i
+	}), !0;
 }, Hr = ({ container: e, getTable: t }) => {
-	xr(e, Fr, { onInput: (n) => {
+	xr(e, Sr, { onInput: (n) => {
 		let r = t();
-		if (!r) return;
-		let i = q(n, Ir);
-		i && e.contains(i) && Vr({
-			target: i,
+		r && Vr({
 			event: n,
 			container: e,
 			table: r
@@ -5404,10 +5403,10 @@ var Fr = [{
 	selector: "*",
 	action: "onClick"
 }], Wr = [{
-	narration: "Identify the clicked table control: sortable header or row action button.",
+	narration: "Identify the clicked sortable header.",
 	sourcePath: { fileName: "root" },
 	func: "closest",
-	arguments: { selector: "thead th[data-role='sortable-header'], .ks-btn-show, .ks-btn-edit, .ks-btn-delete" }
+	arguments: { selector: "thead th[data-role='sortable-header']" }
 }], Gr = {
 	findHeaderCells: [{
 		narration: "Walk up from the clicked column header to its enclosing thead.",
@@ -5554,7 +5553,19 @@ var Fr = [{
 		matchElement: e,
 		...s
 	}), Y(e, "ks:table:sort", s);
-}, ti = {
+}, ti = ({ event: e, container: t, table: n }) => {
+	let r = q(e, Wr);
+	return !r || !t.contains(r) ? !1 : (ei({
+		matchElement: r,
+		event: e,
+		table: n
+	}), !0);
+}, ni = [{
+	narration: "Identify the clicked Show button.",
+	sourcePath: { fileName: "root" },
+	func: "closest",
+	arguments: { selector: ".ks-btn-show" }
+}], ri = {
 	findRow: [{
 		narration: "Walk up from the Show button to its enclosing table row.",
 		sourcePath: { fileName: "root" },
@@ -5598,16 +5609,28 @@ var Fr = [{
 		func: "querySelector",
 		arguments: { selector: "[data-role='search-helper-slot'] > *" }
 	}]
-}, ni = ({ matchElement: e, event: t, table: n }) => Qr({
+}, ii = ({ matchElement: e, event: t, table: n }) => Qr({
 	matchElement: e,
 	event: t,
 	table: n,
-	instructions: ti,
+	instructions: ri,
 	rowClass: "table-primary",
 	statusVerb: "Selected",
 	callbackName: "onShow",
 	eventName: "ks:table:show"
-}), ri = {
+}), ai = ({ event: e, container: t, table: n }) => {
+	let r = q(e, ni);
+	return !r || !t.contains(r) ? !1 : (ii({
+		matchElement: r,
+		event: e,
+		table: n
+	}), !0);
+}, oi = [{
+	narration: "Identify the clicked Edit button.",
+	sourcePath: { fileName: "root" },
+	func: "closest",
+	arguments: { selector: ".ks-btn-edit" }
+}], si = {
 	findRow: [{
 		narration: "Walk up from the Edit button to its enclosing table row.",
 		sourcePath: { fileName: "root" },
@@ -5651,16 +5674,28 @@ var Fr = [{
 		func: "querySelector",
 		arguments: { selector: "[data-role='search-helper-slot'] > *" }
 	}]
-}, ii = ({ matchElement: e, event: t, table: n }) => Qr({
+}, ci = ({ matchElement: e, event: t, table: n }) => Qr({
 	matchElement: e,
 	event: t,
 	table: n,
-	instructions: ri,
+	instructions: si,
 	rowClass: "table-warning",
 	statusVerb: "Editing",
 	callbackName: "onEdit",
 	eventName: "ks:table:edit"
-}), ai = {
+}), li = ({ event: e, container: t, table: n }) => {
+	let r = q(e, oi);
+	return !r || !t.contains(r) ? !1 : (ci({
+		matchElement: r,
+		event: e,
+		table: n
+	}), !0);
+}, ui = [{
+	narration: "Identify the clicked Delete button.",
+	sourcePath: { fileName: "root" },
+	func: "closest",
+	arguments: { selector: ".ks-btn-delete" }
+}], di = {
 	findRow: [{
 		narration: "Walk up from the Delete button to its enclosing table row.",
 		sourcePath: { fileName: "root" },
@@ -5723,16 +5758,16 @@ var Fr = [{
 		func: "querySelector",
 		arguments: { selector: "[data-role='search-helper-slot'] > *" }
 	}]
-}, oi = ({ table: e, context: t }) => {
+}, fi = ({ table: e, context: t }) => {
 	let n = e.data.indexOf(t.record);
 	if (n >= 0) return n;
 	let r = Jr(e.columns);
 	return r.length > 0 ? e.data.findIndex((e) => r.every((n) => String(e?.[n] ?? "") === String(t.extractedRow?.[n] ?? ""))) : e.state === e.data ? t.rowIndex : -1;
-}, si = ({ matchElement: e, event: t, table: n }) => {
+}, pi = ({ matchElement: e, event: t, table: n }) => {
 	let r = Zr({
 		matchElement: e,
 		table: n,
-		instructions: ai
+		instructions: di
 	});
 	if (!r) return;
 	let i = {
@@ -5747,12 +5782,12 @@ var Fr = [{
 		matchElement: e,
 		...i
 	}) === !1) return;
-	let a = oi({
+	let a = fi({
 		table: n,
 		context: r
 	});
 	a >= 0 && n.data.splice(a, 1);
-	let o = K(e, ai.readSearchQuery) ?? "";
+	let o = K(e, di.readSearchQuery) ?? "";
 	Br({
 		table: n,
 		targetTbody: r.tbody,
@@ -5760,40 +5795,49 @@ var Fr = [{
 		query: o,
 		emptyStatusText: `Showing ${n.data.length} records`
 	}), Y(e, "ks:table:delete", i);
-}, ci = ({ container: e, getTable: t }) => {
+}, mi = [
+	ti,
+	ai,
+	li,
+	({ event: e, container: t, table: n }) => {
+		let r = q(e, ui);
+		return !r || !t.contains(r) ? !1 : (pi({
+			matchElement: r,
+			event: e,
+			table: n
+		}), !0);
+	}
+], hi = ({ container: e, getTable: t }) => {
 	xr(e, Ur, { onClick: (n) => {
 		let r = t();
-		if (!r) return;
-		let i = q(n, Wr);
-		if (!i || !e.contains(i)) return;
-		let a = i.matches?.("thead th[data-role='sortable-header']") ? ei : i.matches?.(".ks-btn-show") ? ni : i.matches?.(".ks-btn-edit") ? ii : i.matches?.(".ks-btn-delete") ? si : null;
-		a && a({
-			matchElement: i,
-			event: n,
-			container: e,
-			table: r
-		});
+		if (r) {
+			for (let t of mi) if (t({
+				event: n,
+				container: e,
+				table: r
+			})) break;
+		}
 	} });
-}, li = /* @__PURE__ */ new WeakMap(), ui = ({ targetContainerId: e, table: t } = {}) => {
+}, gi = /* @__PURE__ */ new WeakMap(), _i = ({ targetContainerId: e, table: t } = {}) => {
 	if (typeof document > "u" || !e || !t) return;
 	let n = document.getElementById(e);
 	if (!n) return;
-	let r = li.has(n);
-	if (li.set(n, t), r) return;
-	let i = () => li.get(n);
+	let r = gi.has(n);
+	if (gi.set(n, t), r) return;
+	let i = () => gi.get(n);
 	Hr({
 		container: n,
 		getTable: i
-	}), ci({
+	}), hi({
 		container: n,
 		getTable: i
 	});
-}, di = class {
+}, vi = class {
 	constructor({ data: e = [], columns: t = [], options: n = {}, actions: r = {} } = {}) {
 		this.data = e, this.columns = t, this.options = n, this.actions = r, this.sortColumn = null, this.sortOrder = "none", this.state = e;
 	}
 	render({ targetContainerId: e = "", type: t = "withFooter", appendPosition: n = "replace", autoHookEvents: r = !0 } = {}) {
-		if (!e) return console.warn("[json-to-dom-table v19] Missing targetContainerId in render()."), null;
+		if (!e) return console.warn("[json-to-dom-table v20] Missing targetContainerId in render()."), null;
 		this.sortColumn = null, this.sortOrder = "none", this.state = this.data;
 		let i = Yn({
 			type: t,
@@ -5804,13 +5848,13 @@ var Fr = [{
 			appendPosition: n,
 			classToApply: ""
 		});
-		return r && ui({
+		return r && _i({
 			targetContainerId: e,
 			table: this
 		}), i;
 	}
 };
-// src/v19/index.js
-r(di);
-var fi = di;
-export { di as Table, fi as default };
+// src/v20/index.js
+r(vi);
+var yi = vi;
+export { vi as Table, yi as default };
