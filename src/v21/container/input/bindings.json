@@ -1,7 +1,6 @@
 [
   {
     "event": "input",
-    "selector": "*",
     "action": "onInput"
   }
 ]

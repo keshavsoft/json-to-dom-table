@@ -1,6 +1,6 @@
 [
   {
-      "event": "input",
-      "action": "onInput"
+    "event": "click",
+    "action": "onClick"
   }
 ]

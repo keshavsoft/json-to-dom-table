@@ -5141,7 +5141,6 @@ Xn(pr);
 // src/v21/container/input/bindings.json
 var mr = [{
 	event: "input",
-	selector: "*",
 	action: "onInput"
 }], hr = {
 	name: "dom-primitive-controller",
@@ -5366,8 +5365,8 @@ var jr = [{
 		});
 	} });
 }, Y = [{
-	event: "input",
-	action: "onInput"
+	event: "click",
+	action: "onClick"
 }], Ir = [{
 	narration: "Identify the clicked sortable header.",
 	sourcePath: { fileName: "root" },
