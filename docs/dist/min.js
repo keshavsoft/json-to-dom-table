@@ -5366,8 +5366,8 @@ var jr = [{
 		});
 	} });
 }, Y = [{
-	event: "click",
-	action: "onClick"
+	event: "input",
+	action: "onInput"
 }], Ir = [{
 	narration: "Identify the clicked sortable header.",
 	sourcePath: { fileName: "root" },
