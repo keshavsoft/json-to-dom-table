@@ -1,6 +1,6 @@
 {
   "name": "json-to-dom-table",
-  "version": "21.1.1",
+  "version": "21.1.2",
   "description": "Standalone, config-driven Table renderer built on top of json-to-dom",
   "type": "module",
   "main": "src/index.js",

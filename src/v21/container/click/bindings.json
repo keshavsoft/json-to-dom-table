@@ -1,7 +1,6 @@
 [
   {
-    "event": "click",
-    "selector": "*",
-    "action": "onClick"
+      "event": "click",
+      "action": "onClick"
   }
 ]

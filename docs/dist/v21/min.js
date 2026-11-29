@@ -5367,7 +5367,6 @@ var jr = [{
 	} });
 }, Y = [{
 	event: "click",
-	selector: "*",
 	action: "onClick"
 }], Ir = [{
 	narration: "Identify the clicked sortable header.",
