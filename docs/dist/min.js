@@ -18,10 +18,7 @@ var e = Object.defineProperty, t = (t, n) => {
 	version: "42.1.4",
 	name: "json-to-dom"
 }, a = (e) => {
-	e && (globalThis.ks ??= {}, globalThis.ks.jsonToDom = {
-		meta: i,
-		appendToDom: e
-	});
+	e && (globalThis.ks ??= {}, globalThis.ks.jsonToDom ??= {}, globalThis.ks.jsonToDom.meta = i, globalThis.ks.jsonToDom.appendToDom = e);
 }, o = {
 	version: "1.13.1",
 	description: "JSON-to-DOM engine powered by decoupled external-action traversal engine"
@@ -129,7 +126,7 @@ var _ = {
 	return c ? (Array.isArray(i) || i instanceof NodeList || i instanceof HTMLCollection ? o === "prepend" ? c.prepend(...i) : c.append(...i) : o === "prepend" ? c.prepend(i) : (c.innerHTML = "", c.append(i)), s && console.log("renderToDom 2 (mounted):", c), c) : null;
 };
 v(ie);
-// node_modules/@keshavsoft/json-to-dom/src/v42/index.js
+// node_modules/@keshavsoft/json-to-dom/src/v43/index.js
 var ae = ({ jsonSpec: e, targetHtmlId: t, appendPosition: n, showLog: r }) => ie({
 	buildSpec: re(e),
 	targetHtmlId: t,
