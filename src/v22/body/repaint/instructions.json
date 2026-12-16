@@ -1,0 +1,14 @@
+{
+    "findTableBody": [
+        {
+            "narration": "Locate the table body inside this table container.",
+            "sourcePath": {
+                "fileName": "root"
+            },
+            "func": "querySelector",
+            "arguments": {
+                "selector": "[data-role='table-parent'] table tbody"
+            }
+        }
+    ]
+}

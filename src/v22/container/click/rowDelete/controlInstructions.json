@@ -1,0 +1,12 @@
+[
+  {
+    "narration": "Identify the clicked Delete button.",
+    "sourcePath": {
+      "fileName": "root"
+    },
+    "func": "closest",
+    "arguments": {
+      "selector": ".ks-btn-delete"
+    }
+  }
+]

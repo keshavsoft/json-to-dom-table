@@ -1,0 +1,6 @@
+[
+  {
+    "event": "input",
+    "action": "onInput"
+  }
+]
