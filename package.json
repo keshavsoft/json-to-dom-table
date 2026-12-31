@@ -1,7 +1,7 @@
 {
   "name": "json-to-dom-table",
-  "version": "23.1.1",
-  "description": "Standalone, config-driven Table renderer built on top of json-to-dom",
+  "version": "23.0.0",
+  "description": "Data-package-driven Table renderer (raka + data) with single-listener data-ks-action delegation on <table>",
   "type": "module",
   "main": "src/index.js",
   "files": [
@@ -23,6 +23,7 @@
     "./v17": "./src/v17/index.js"
   },
   "scripts": {
+    "test": "node --test test/v23.test.js",
     "build": "npx @keshavsoft/build-cli"
   },
   "keywords": [

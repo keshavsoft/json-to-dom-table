@@ -1,0 +1,123 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "erp-vouchers",
+  "title": "ERP Vouchers",
+  "description": "Initial flat JSON data package defining two tables: vouchers (header) and voucherLines (grid).",
+  "resources": [
+    {
+      "name": "vouchers",
+      "type": "table",
+      "path": "vouchers.json",
+      "format": "json",
+      "description": "Voucher header records.",
+      "schema": {
+        "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Unique voucher identifier.",
+            "constraints": {
+              "required": true,
+              "minLength": 1
+            }
+          },
+          {
+            "name": "voucherNumber",
+            "type": "string",
+            "description": "Human-readable voucher number.",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minLength": 1
+            }
+          },
+          {
+            "name": "voucherDate",
+            "type": "date",
+            "description": "Voucher date in YYYY-MM-DD format.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "reference",
+            "type": "string",
+            "description": "Optional external reference (e.g. invoice or receipt number)."
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "voucherLines",
+      "type": "table",
+      "path": "voucherLines.json",
+      "format": "json",
+      "description": "Voucher grid line items (zero, one, or many rows per voucher).",
+      "schema": {
+        "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Unique voucher line identifier.",
+            "constraints": {
+              "required": true,
+              "minLength": 1
+            }
+          },
+          {
+            "name": "voucherId",
+            "type": "string",
+            "description": "ID of the parent voucher record in vouchers.",
+            "constraints": {
+              "required": true,
+              "minLength": 1
+            }
+          },
+          {
+            "name": "accountName",
+            "type": "string",
+            "description": "Account name for this line.",
+            "constraints": {
+              "required": true,
+              "minLength": 1
+            }
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "description": "Optional narration or line description."
+          },
+          {
+            "name": "amount",
+            "type": "number",
+            "description": "Line amount.",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "voucherId"
+            ],
+            "reference": {
+              "resource": "vouchers",
+              "fields": [
+                "id"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
