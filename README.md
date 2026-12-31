@@ -8,9 +8,9 @@ Data-package-driven Table renderer (`v23`) with a **single delegated `click` lis
 
 ---
 
-## Core Idea (`v23`)
+## Core Idea (`v23`) — From `columns` to `raka`
 
-No custom `columns` arrays needed — pass your JSON `data` and a Frictionless `datapackage.json` resource (**`raka`**) straight in:
+We shifted away from hand-writing `columns` arrays. Pass your JSON `data` and a Frictionless `datapackage.json` resource (**`raka`**) straight in — see the [interactive v23 story on GitHub Pages](https://keshavsoft.github.io/json-to-dom-table/):
 
 ```js
 import { Table } from "https://keshavsoft.github.io/json-to-dom-table/dist/v23/min.js";

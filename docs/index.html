@@ -4,15 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>json-to-dom-table | Standalone Demo (v5)</title>
-    <!-- Fonts & Bootstrap 5 -->
+    <title>json-to-dom-table | v23 — Data-Package-Driven Table Renderer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <!-- json-to-dom CDN -->
-    <script src="https://keshavsoft.github.io/json-to-dom/dist/v31/min.js" type="module"></script>
     <style>
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -21,110 +18,282 @@
             margin: 0;
         }
 
+        code, pre {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
         .top-nav {
-            height: 48px;
+            height: 52px;
             background: #ffffff;
             border-bottom: 1px solid #e2e8f0;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 1rem;
+            padding: 0 1.25rem;
+            position: sticky;
+            top: 0;
+            z-index: 10;
         }
 
-        .compact-toolbar {
+        .hero-card {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f8fafc;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .story-card {
             background: #ffffff;
             border: 1px solid #e2e8f0;
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            height: 100%;
+        }
+
+        .code-block {
+            background: #0f172a;
+            color: #e2e8f0;
             border-radius: 0.5rem;
-            padding: 0.5rem 0.75rem;
-            margin-bottom: 0.75rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 0.5rem;
+            padding: 1rem;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            overflow-x: auto;
+            margin: 0;
         }
 
         .table-wrapper {
             background: #ffffff;
             border: 1px solid #e2e8f0;
-            border-radius: 0.5rem;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
             overflow: hidden;
         }
     </style>
 </head>
 
 <body>
-
     <header class="top-nav">
         <div class="d-flex align-items-center gap-2">
             <i class="bi bi-table text-primary fs-5"></i>
-            <span class="fw-bold text-dark small">json-to-dom-table</span>
-            <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-0.5 font-monospace" style="font-size: 11px;">v5.0.0</span>
-            <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-0.5" style="font-size: 11px;">CDN Ready</span>
+            <span class="fw-bold text-dark">json-to-dom-table</span>
+            <span class="badge bg-primary-subtle text-primary border border-primary-subtle font-monospace">v23.0.0</span>
+            <span class="badge bg-success-subtle text-success border border-success-subtle">raka-driven</span>
         </div>
         <div class="d-flex align-items-center gap-2">
-            <a href="./examples/index.html" class="btn btn-sm btn-primary py-1 px-2.5 d-flex align-items-center gap-1" style="font-size: 12px;">
-                <i class="bi bi-collection"></i> Live Examples
+            <a href="./examples/index.html" class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1">
+                <i class="bi bi-collection"></i> Examples
             </a>
-            <a href="./examples/uom/index.html" class="btn btn-sm btn-outline-secondary py-1 px-2.5 d-flex align-items-center gap-1" style="font-size: 12px;">
-                <i class="bi bi-box-arrow-up-right"></i> UOM Demo
+            <a href="https://www.npmjs.com/package/json-to-dom-table" target="_blank" class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1">
+                <i class="bi bi-box-seam"></i> npm
             </a>
-            <a href="https://github.com/keshavsoft/json-to-dom-table" target="_blank" class="btn btn-sm btn-outline-dark py-1 px-2.5 d-flex align-items-center gap-1" style="font-size: 12px;">
+            <a href="https://github.com/keshavsoft/json-to-dom-table" target="_blank" class="btn btn-sm btn-dark d-flex align-items-center gap-1">
                 <i class="bi bi-github"></i> GitHub
             </a>
         </div>
     </header>
 
-    <main class="container-fluid px-3 py-3">
-        <div class="compact-toolbar">
-            <div class="d-flex align-items-center gap-2 flex-wrap">
-                <span class="badge bg-success-subtle text-success border border-success-subtle small py-1 px-2">
-                    <i class="bi bi-check-circle me-1"></i>v5 Engine Active
-                </span>
-                <span id="record-count" class="badge bg-light text-secondary border small py-1 px-2">
-                    Loading records...
-                </span>
+    <main class="container py-4" style="max-width: 1100px;">
+        <!-- Hero Story -->
+        <section class="hero-card">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <div>
+                    <span class="badge bg-primary mb-2">The v23 Story</span>
+                    <h1 class="h3 fw-bold mb-2">Stop writing manual <code>columns</code> arrays.</h1>
+                    <p class="mb-0 text-light opacity-75" style="max-width: 680px;">
+                        Your database or API already has a schema. <code>json-to-dom-table</code> v23 takes a Frictionless
+                        <code>datapackage.json</code> resource (<strong><code>raka</code></strong>) and your JSON
+                        <code>data</code>, derives the table structure automatically, and wires all row actions through a
+                        single delegated <code>click</code> listener on <code>&lt;table&gt;</code>.
+                    </p>
+                </div>
+                <div class="text-md-end">
+                    <div class="small text-light opacity-75 mb-1">CDN Bundle</div>
+                    <code class="d-inline-block bg-dark text-info px-2 py-1 rounded border border-secondary small">
+                        ./dist/v23/min.js
+                    </code>
+                </div>
+            </div>
+        </section>
+
+        <!-- Before vs Now -->
+        <section class="row g-3 mb-4">
+            <div class="col-md-6">
+                <div class="story-card">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span class="fw-semibold text-secondary small text-uppercase">Before: Manual Columns</span>
+                        <span class="badge bg-light text-secondary border">Legacy</span>
+                    </div>
+                    <p class="small text-muted mb-2">
+                        Every table required hand-authored column definitions, duplicating field names and labels already
+                        defined in your schema.
+                    </p>
+                    <pre class="code-block"><code>new Table({
+  data,
+  columns: [
+    { field: "voucherNumber", title: "Voucher No" },
+    { field: "voucherDate", title: "Date" },
+    { field: "reference", title: "Reference" }
+  ]
+});</code></pre>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="story-card border-primary-subtle">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span class="fw-semibold text-primary small text-uppercase">Now: Schema-First with <code>raka</code></span>
+                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle">v23</span>
+                    </div>
+                    <p class="small text-muted mb-2">
+                        Pass the <code>datapackage.json</code> resource directly. <code>columnsFromRaka(raka)</code>
+                        reads <code>schema.fields</code> and skips <code>primaryKey</code>.
+                    </p>
+                    <pre class="code-block"><code>const raka = datapackage.resources.find(
+  (item) => item.name === "vouchers"
+);
+
+new Table({ data, raka, options, actions })
+  .render({ targetContainerId: "table-container" });</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live v23 Demo -->
+        <section class="table-wrapper p-3 mb-4">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-3 border-bottom">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <span class="badge bg-success-subtle text-success border border-success-subtle py-1 px-2">
+                        <i class="bi bi-check-circle me-1"></i>v23 Engine Active
+                    </span>
+                    <span id="record-count" class="badge bg-light text-secondary border py-1 px-2">
+                        Loading records...
+                    </span>
+                    <span id="action-status" class="small text-muted ms-1">
+                        Click Edit or Delete on any row to test delegated <code>hookTableClick</code>.
+                    </span>
+                </div>
+                <button id="reset-demo-btn" class="btn btn-sm btn-outline-secondary">
+                    <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Demo Data
+                </button>
             </div>
 
-            <div class="d-flex align-items-center gap-2">
-                <span class="text-muted small">Bundle:</span>
-                <code class="small bg-light px-2 py-1 rounded border">https://keshavsoft.github.io/json-to-dom-table/dist/v5/min.js</code>
-            </div>
-        </div>
-
-        <div class="table-wrapper p-3">
             <div id="table-container"></div>
-        </div>
+        </section>
+
+        <!-- Under the Hood -->
+        <section class="row g-3">
+            <div class="col-md-4">
+                <div class="story-card">
+                    <h2 class="h6 fw-bold mb-2"><i class="bi bi-diagram-3 text-primary me-1"></i> <code>raka</code> Adapter</h2>
+                    <p class="small text-muted mb-0">
+                        <code>columnsFromRaka(raka)</code> reads <code>raka.schema.fields</code> (skipping
+                        <code>primaryKey</code>), and <code>normalizeRows(data, columns)</code> fills missing optional
+                        keys like <code>reference</code> with <code>""</code>.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="story-card">
+                    <h2 class="h6 fw-bold mb-2"><i class="bi bi-lightning-charge text-primary me-1"></i> Single Listener</h2>
+                    <p class="small text-muted mb-0">
+                        <code>hookTableClick</code> attaches <strong>one</strong> <code>click</code> listener directly on
+                        <code>&lt;table&gt;</code> keyed by <code>data-ks-action</code> and <code>data-ks-id</code>,
+                        with nested-table isolation.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="story-card">
+                    <h2 class="h6 fw-bold mb-2"><i class="bi bi-arrow-repeat text-primary me-1"></i> Async <code>repaintBody</code></h2>
+                    <p class="small text-muted mb-0">
+                        <code>onDelete</code> supports <code>async</code> handlers and cancels if <code>false</code> is
+                        returned—otherwise call <code>table.repaintBody({ data: fresh })</code>.
+                    </p>
+                </div>
+            </div>
+        </section>
     </main>
 
     <script type="module">
-        import {
-            sampleColumns,
-            sampleTableConfig,
-            sampleData
-        } from "./sampleData.js";
-        import { Table } from "./dist/v5/min.js";
+        import { Table } from "./dist/v23/min.js";
 
-        try {
+        const raka = {
+            name: "vouchers",
+            type: "table",
+            schema: {
+                fields: [
+                    { name: "id", type: "string" },
+                    { name: "voucherNumber", type: "string" },
+                    { name: "voucherDate", type: "date" },
+                    { name: "reference", type: "string" }
+                ],
+                primaryKey: ["id"]
+            }
+        };
+
+        const initialData = [
+            { id: 1, voucherNumber: "VCH-001", voucherDate: "2026-12-31", reference: "INV-101" },
+            { id: 2, voucherNumber: "VCH-002", voucherDate: "2026-12-31" },
+            { id: 3, voucherNumber: "VCH-003", voucherDate: "2026-12-31", reference: "INV-103" }
+        ];
+
+        let currentData = initialData.map((row) => ({ ...row }));
+        const countEl = document.getElementById("record-count");
+        const statusEl = document.getElementById("action-status");
+
+        const updateCount = () => {
+            if (countEl) countEl.textContent = `${currentData.length} Voucher Records`;
+        };
+
+        const renderDemo = () => {
             const table = new Table({
-                theme: "default",
-                data: sampleData,
-                columns: sampleColumns,
-                config: sampleTableConfig,
-                targetContainerId: "table-container"
+                data: currentData,
+                raka,
+                options: {
+                    options: {
+                        showEditButton: true,
+                        showDeleteButton: true
+                    }
+                },
+                actions: {
+                    onEdit: ({ id, record }) => {
+                        if (statusEl) {
+                            statusEl.innerHTML = `<span class="text-primary fw-medium">Edit clicked</span> for <code>id=${id}</code> (${record?.voucherNumber ?? ""})`;
+                        }
+                    },
+                    onDelete: ({ id, table: tbl }) => {
+                        currentData = currentData.filter((row) => String(row.id) !== String(id));
+                        tbl.repaintBody({ data: currentData });
+                        updateCount();
+                        if (statusEl) {
+                            statusEl.innerHTML = `<span class="text-danger fw-medium">Deleted</span> <code>id=${id}</code> via <code>repaintBody()</code>.`;
+                        }
+                    }
+                }
             });
 
-            table.methods.renderContainerHeaderAndData({ targetHtmlId: "table-container" });
+            table.render({
+                targetContainerId: "table-container",
+                type: "simple"
+            });
+            updateCount();
+        };
 
-            const countEl = document.getElementById("record-count");
-            if (countEl) countEl.textContent = `${sampleData.length} Sample Records Loaded`;
+        document.getElementById("reset-demo-btn")?.addEventListener("click", () => {
+            currentData = initialData.map((row) => ({ ...row }));
+            renderDemo();
+            if (statusEl) {
+                statusEl.textContent = "Demo data reset.";
+            }
+        });
 
+        try {
+            renderDemo();
         } catch (err) {
-            console.error("Error rendering v5 table:", err);
+            console.error("Error rendering v23 table:", err);
             const container = document.getElementById("table-container");
             if (container) {
-                container.innerHTML = `<div class="alert alert-danger">Failed to render table: ${err.message}</div>`;
+                container.innerHTML = `<div class="alert alert-danger mb-0">Failed to render v23 table: ${err.message}</div>`;
             }
         }
     </script>
