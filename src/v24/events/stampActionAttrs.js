@@ -5,10 +5,6 @@ const DEFAULT_SELECTOR_ACTIONS = [
     [".ks-btn-delete", "delete"]
 ];
 
-/**
- * Stamps `data-ks-action` onto legacy controls emitted by `json-renderers-build-table`
- * (and `data-ks-id` onto `tbody tr` rows when records contain an `id` field).
- */
 export function stampActionAttrs(tableEl, { data = [], selectorActions = DEFAULT_SELECTOR_ACTIONS } = {}) {
     if (!tableEl?.querySelectorAll) return tableEl;
 
