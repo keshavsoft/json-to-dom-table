@@ -34,6 +34,9 @@ const start = async () => {
                 },
                 onDelete: async ({ id, table }) => {
                     console.log("ddddddddddeeeee : ", id, table);
+                },
+                onSave: async ({ presentRowAsObject }) => {
+                    console.log("presentRowAsObject : ", presentRowAsObject);
                 }
             }
         });

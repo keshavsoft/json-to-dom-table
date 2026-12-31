@@ -7979,27 +7979,22 @@ function ih(e = [], t = []) {
 	});
 }
 // src/v24/events/hookTableClick.js
-var ah = /* @__PURE__ */ new WeakMap();
-function oh(e, t = {}) {
-	if (!e || typeof e.addEventListener != "function") return null;
-	let n = ah.has(e);
-	return ah.set(e, t), n || e.addEventListener("click", (t) => {
-		let n = ah.get(e);
-		if (!n) return;
-		let r = t.target?.closest?.("[data-ks-action]");
-		if (!r || r.closest?.("table") !== e) return;
-		let i = r.dataset?.ksAction ?? r.getAttribute?.("data-ks-action"), a = i ? n[i] : void 0;
-		if (typeof a != "function") return;
-		let o = r.closest?.("tr") ?? null;
-		a({
-			action: i,
-			id: r.dataset?.ksId ?? r.getAttribute?.("data-ks-id") ?? o?.dataset?.ksId ?? o?.getAttribute?.("data-ks-id") ?? null,
-			row: o,
-			button: r,
-			table: e,
-			event: t
-		});
-	}), e;
+var ah = (e) => {
+	let t = e.closest("tr").querySelectorAll("input"), n = Object.fromEntries([...t].map((e) => [e.name || e.id, e.value]));
+	return console.log("inputsObject :", n), n;
+};
+function oh(e, t = {}, n = {}) {
+	return !e || typeof e.addEventListener != "function" ? null : (e.addEventListener("click", async (e) => {
+		let t = e.target;
+		switch ((t ? [...t.classList].filter((e) => e.startsWith("ks-btn")) : [])[0]) {
+			case "ks-btn-show":
+			case "ks-btn-edit":
+			case "ks-btn-delete": break;
+			case "ks-btn-save":
+				let e = ah(t);
+				await n?.onSave({ presentRowAsObject: e });
+		}
+	}), e);
 }
 // src/v24/body/sortRows.js
 var sh = ({ data: e, columnName: t, order: n } = {}) => (!Array.isArray(e) || e.length === 0 || !t || e.sort((e, r) => {
@@ -8190,7 +8185,7 @@ var ag = class {
 		return o && (th(o, { data: this.state }), r && (oh(o, {
 			...ng(this),
 			...this.handlers
-		}), ig(a, this))), i;
+		}, this.actions), ig(a, this))), i;
 	}
 	repaintBody({ data: e = this.data, query: t = "" } = {}) {
 		if (typeof document > "u" || !this.targetContainerId) return [];
