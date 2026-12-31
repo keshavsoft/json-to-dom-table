@@ -1,0 +1,47 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "with-actions",
+  "title": "Items",
+  "description": "Converted from columns.json to Frictionless datapackage.json.",
+  "resources": [
+    {
+      "name": "items",
+      "type": "table",
+      "path": "data.json",
+      "format": "json",
+      "description": "Item records.",
+      "schema": {
+        "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Unique item identifier.",
+            "constraints": {
+              "required": true,
+              "minLength": 1
+            }
+          },
+          {
+            "name": "itemName",
+            "title": "Item Name",
+            "type": "string"
+          },
+          {
+            "name": "category",
+            "title": "Category",
+            "type": "string"
+          },
+          {
+            "name": "baseUnit",
+            "title": "Base Unit",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ]
+      }
+    }
+  ]
+}

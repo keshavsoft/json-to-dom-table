@@ -1,9 +1,9 @@
-// src/v23/meta.js
+// src/v24/meta.js
 var ne = {
 	version: "23.0.0",
 	description: "Table with direct data-ks-action click delegation on <table>"
 }, 
-// src/v23/registerGlobal.js
+// src/v24/registerGlobal.js
 e = (e) => {
 	typeof globalThis < "u" && e && (globalThis.ks ??= {}, globalThis.ks.jsonToDom ??= {}, globalThis.ks.jsonToDom.table ??= {}, globalThis.ks.jsonToDom.table.class = {
 		meta: ne,
@@ -129,23 +129,23 @@ g = (e = {}) => c({
 	inFunc: te
 });
 n(g);
-// node_modules/spec-to-dom/src/v2/register/meta.js
+// node_modules/spec-to-dom/src/v3/register/meta.js
 var _ = {
-	version: "2.1.1",
+	version: "3.1.1",
 	name: "spec-to-dom"
 }, 
-// node_modules/spec-to-dom/src/v2/register/index.js
+// node_modules/spec-to-dom/src/v3/register/index.js
 r = (e) => {
 	e && (globalThis.ks ??= {}, globalThis.ks.specToDom = {
 		meta: _,
 		appendToDom: e
 	});
 }, 
-// node_modules/spec-to-dom/src/v2/index.js
+// node_modules/spec-to-dom/src/v3/index.js
 v = ({ buildSpec: e, targetHtmlId: t, appendPosition: n, showLog: r }) => {
 	r && console.log("renderToDom 1 (content):", e);
 	let i = document.getElementById(t);
-	return i ? (Array.isArray(e) || e instanceof NodeList || e instanceof HTMLCollection ? n === "prepend" ? i.prepend(...e) : i.append(...e) : n === "prepend" ? i.prepend(e) : (i.innerHTML = "", i.append(e)), r && console.log("renderToDom 2 (mounted):", i), i) : null;
+	return i ? (Array.isArray(e) || e instanceof NodeList || e instanceof HTMLCollection ? n === "prepend" ? i.prepend(...e) : (n === "replace" && (i.innerHTML = ""), i.append(...e)) : n === "prepend" ? i.prepend(e) : (i.innerHTML = "", i.append(e)), r && console.log("renderToDom 2 (mounted):", i), i) : null;
 };
 r(v);
 // node_modules/@keshavsoft/json-to-dom/src/v43/index.js
@@ -355,7 +355,11 @@ ie = (e) => {
 					key: "options-search-showLabel"
 				}
 			]
-		}
+		},
+		bodyOnlyNoBase: { "instructions-type": [{
+			type: "single",
+			key: "buildBody"
+		}] }
 	},
 	select: {
 		simple: {
@@ -520,24 +524,32 @@ ie = (e) => {
 			baseFromSpec: "headerBaseResponsive",
 			"instructions-type": [{
 				type: "single",
-				key: "buildHeaderNavItemTemplateResponsive"
+				key: "buildHeaderNavItemsResponsive"
 			}]
 		}
-	}
+	},
+	htmlPage: { bs5: {
+		baseFromSpec: "htmlBoilerplate",
+		instructions: ["insertMenuById"],
+		"instructions-type": [{
+			type: "single",
+			key: "insertMenuById"
+		}]
+	} }
 }, 
-// node_modules/declarative-definitions/src/v11/meta.js
+// node_modules/declarative-definitions/src/v13/meta.js
 oe = {
 	name: "declarative-definitions",
-	version: "1.11.1"
+	version: "1.13.2"
 }, 
-// node_modules/declarative-definitions/src/v11/register.js
+// node_modules/declarative-definitions/src/v13/register.js
 se = (e) => {
 	typeof globalThis < "u" && (globalThis.ks ??= {}, globalThis.ks.declarative ??= {}, globalThis.ks.declarative.definitions = {
 		meta: oe,
 		data: e
 	});
 }, 
-// node_modules/declarative-definitions/src/v11/index.js
+// node_modules/declarative-definitions/src/v13/index.js
 ce = ae;
 se(ae);
 var le = {
@@ -2238,24 +2250,146 @@ var le = {
 				}]
 			}]
 		}]
+	},
+	headerBaseResponsive: {
+		tagName: "header",
+		children: [{
+			tagName: "nav",
+			attributes: { class: "navbar navbar-expand-lg navbar-dark bg-dark border-bottom px-3 py-2" },
+			children: [{
+				tagName: "div",
+				attributes: { class: "container" },
+				children: [
+					{
+						tagName: "a",
+						attributes: {
+							href: "/",
+							class: "navbar-brand d-flex align-items-center text-white text-decoration-none",
+							"aria-label": "Bootstrap home"
+						},
+						children: [{
+							tagName: "i",
+							attributes: {
+								class: "bi bi-bootstrap-fill fs-2",
+								"aria-hidden": "true"
+							}
+						}]
+					},
+					{
+						tagName: "button",
+						attributes: {
+							class: "navbar-toggler",
+							type: "button",
+							"data-bs-toggle": "collapse",
+							"data-bs-target": "#headerNavbarNav",
+							"aria-controls": "headerNavbarNav",
+							"aria-expanded": "false",
+							"aria-label": "Toggle navigation"
+						},
+						children: [{
+							tagName: "span",
+							attributes: { class: "navbar-toggler-icon" }
+						}]
+					},
+					{
+						tagName: "div",
+						attributes: {
+							class: "collapse navbar-collapse justify-content-lg-end",
+							id: "headerNavbarNav"
+						},
+						children: [{
+							tagName: "ul",
+							attributes: {
+								class: "navbar-nav ms-lg-auto my-2 my-lg-0 text-small",
+								"data-role": "header-nav-list"
+							},
+							children: []
+						}]
+					}
+				]
+			}]
+		}]
+	},
+	htmlBoilerplate: {
+		tagName: "html",
+		attributes: { lang: "en" },
+		children: [{
+			tagName: "head",
+			children: [
+				{
+					tagName: "meta",
+					attributes: { charset: "utf-8" }
+				},
+				{
+					tagName: "meta",
+					attributes: {
+						name: "viewport",
+						content: "width=device-width, initial-scale=1"
+					}
+				},
+				{
+					tagName: "title",
+					textContent: "KeshavSoft App"
+				},
+				{
+					tagName: "link",
+					attributes: {
+						href: "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+						rel: "stylesheet"
+					}
+				},
+				{
+					tagName: "link",
+					attributes: {
+						href: "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css",
+						rel: "stylesheet"
+					}
+				}
+			]
+		}, {
+			tagName: "body",
+			classList: ["bg-light", "p-4"],
+			children: [
+				{
+					tagName: "header",
+					attributes: { id: "menu-slot" },
+					children: []
+				},
+				{
+					tagName: "main",
+					attributes: {
+						id: "app",
+						class: "container py-4"
+					}
+				},
+				{
+					tagName: "script",
+					attributes: { src: "https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" }
+				},
+				{
+					tagName: "script",
+					attributes: { src: "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" }
+				}
+			]
+		}]
 	}
 }, 
-// node_modules/declarative-spec-base/src/v3/meta.js
+// node_modules/declarative-spec-base/src/v5/meta.js
 ue = {
-	name: "declarative-spec",
-	version: "1.8.1"
+	name: "declarative-spec-base",
+	version: "1.5.1"
 }, 
-// node_modules/declarative-spec-base/src/v3/register.js
+// node_modules/declarative-spec-base/src/v5/register.js
 de = (e) => {
 	typeof globalThis < "u" && (globalThis.ks ??= {}, globalThis.ks.declarative ??= {}, globalThis.ks.declarative.spec ??= {}, globalThis.ks.declarative.spec.base = {
 		meta: ue,
 		data: e
 	});
 }, 
-// node_modules/declarative-spec-base/src/v3/index.js
+// node_modules/declarative-spec-base/src/v5/index.js
 b = le;
 de(le);
-// node_modules/declarative-instructions-single/src/v6/index.js
+// node_modules/declarative-instructions-single/src/v8/index.js
 var et = {
 	"options-search": {
 		narration: "Insert the search toolbar frame before the table when a search feature is enabled.",
@@ -2482,6 +2616,27 @@ var et = {
 		sourcePath: "$.data.items",
 		templateKey: "buildHeaderNavItemTemplate",
 		func: "fromCollection"
+	},
+	buildHeaderNavItemsResponsive: {
+		type: "single",
+		narration: "Build header navigation list items",
+		destinationPath: { jsonPath: "$.base..*[?@.attributes['data-role'] == 'header-nav-list'].children" },
+		sourcePath: "$.data.items",
+		templateKey: "buildHeaderNavItemTemplateResponsive",
+		func: "fromCollection"
+	},
+	insertMenuById: {
+		narration: "Insert the existing headerBase menu into #menu-slot.",
+		destinationPath: {
+			fileName: "base",
+			filePath: ["children"],
+			action: "push",
+			jsonPath: "$.base..*[?@.attributes.id == 'menu-slot'].children"
+		},
+		sourcePath: null,
+		templateKey: "headerBase",
+		func: null,
+		skipIf: "$..*[?@.attributes['data-role'] == 'header-nav-list']"
 	}
 }, 
 // node_modules/json-renderers-run-instructions-steps/src/v20/single/guard/error.js
@@ -7038,7 +7193,7 @@ var lr = /* @__PURE__ */ new Set([
 		return n.returnArray ? [] : void 0;
 	}
 }, 
-// node_modules/json-renderers-run-instructions-steps-single/src/v4/applyStaticInstruction.js
+// node_modules/json-renderers-run-instructions-steps-single/src/v5/applyStaticInstruction.js
 tu = {
 	unshift: (e, t) => e?.unshift(structuredClone(t)),
 	push: (e, t) => e?.push(structuredClone(t)),
@@ -7156,7 +7311,7 @@ var ed = ({ outer: e = [], outerSpec: t, getInner: n, innerSpec: r } = {}) => e.
 		}))
 	});
 }, 
-// node_modules/json-renderers-run-instructions-steps-single/src/v4/buildResult.js
+// node_modules/json-renderers-run-instructions-steps-single/src/v5/buildResult.js
 rd = {
 	applyTemplate: (e, t) => q(t, x[e.templateKey]),
 	fromCollection: (e, t) => Y(t, x[e.templateKey]),
@@ -7177,7 +7332,7 @@ rd = {
 	if (!n) throw Error(`Unsupported instruction func: ${e.func}`);
 	return n(e, t);
 }, 
-// node_modules/json-renderers-run-instructions-steps-single/src/v4/readSource.js
+// node_modules/json-renderers-run-instructions-steps-single/src/v5/readSource.js
 ad = {
 	applyTemplate: (e, t) => K(t, e.sourcePath),
 	fromCollection: (e, t) => K(t, e.sourcePath),
@@ -7194,24 +7349,24 @@ ad = {
 	if (!n) throw Error(`Unsupported instruction func: ${e.func}`);
 	return n(e, t);
 }, 
-// node_modules/json-renderers-run-instructions-steps-single/src/v4/writeResult.js
+// node_modules/json-renderers-run-instructions-steps-single/src/v5/writeResult.js
 sd = (e, t, n) => {
-	let r = K(t, e.destinationPath?.jsonPath, { returnArray: !0 });
-	e.func === "applyTemplate" ? r[0]?.push(n) : r[0]?.push(...n);
+	let r = K(t, e.destinationPath?.jsonPath, { returnArray: !0 })[0] ?? (Array.isArray(t.base) ? t.base : null);
+	r && (e.func === "applyTemplate" ? r.push(n) : r.push(...n));
 }, 
-// node_modules/json-renderers-run-instructions-steps-single/src/v4/registerGlobal/meta.js
+// node_modules/json-renderers-run-instructions-steps-single/src/v5/registerGlobal/meta.js
 cd = {
 	name: "json-renderers-run-instructions-steps-single",
-	version: "1.4.1"
+	version: "1.5.1"
 }, 
-// node_modules/json-renderers-run-instructions-steps-single/src/v4/registerGlobal/index.js
+// node_modules/json-renderers-run-instructions-steps-single/src/v5/registerGlobal/index.js
 X = (e) => {
 	typeof globalThis < "u" && e && (globalThis.ks ??= {}, globalThis.ks.jsonRenderers ??= {}, globalThis.ks.jsonRenderers.runInstructions ??= {}, globalThis.ks.jsonRenderers.runInstructions.steps ??= {}, globalThis.ks.jsonRenderers.runInstructions.steps.single = {
 		meta: cd,
 		runInstructions: e
 	});
 }, 
-// node_modules/json-renderers-run-instructions-steps-single/src/v4/index.js
+// node_modules/json-renderers-run-instructions-steps-single/src/v5/index.js
 Z = (e, t, n = !1) => {
 	if (n && console.log("start : ", e, t), e.skipIf && K(t.base, e.skipIf, { returnArray: !0 }).length > 0) return t;
 	if (e.func === null) return nu(e, t, n);
@@ -7634,7 +7789,7 @@ lp = ({ instructions: e = [], base: t, data: n, showLog: r = !1 } = {}) => (e.fo
 	}, r);
 }), t);
 cp(lp);
-// node_modules/json-renderers-run-instructions/src/v24/runOptions/index.js
+// node_modules/json-renderers-run-instructions/src/v25/runOptions/index.js
 var up = (e) => typeof e == "object" && !!e && !Array.isArray(e), dp = Array.from(/* @__PURE__ */ new Set([...Object.keys(et), ...Object.keys(sf)])), em = (e) => et[e] === void 0 ? sf[e] === void 0 ? null : {
 	type: "multi",
 	key: e
@@ -7671,37 +7826,40 @@ var up = (e) => typeof e == "object" && !!e && !Array.isArray(e), dp = Array.fro
 		seen: /* @__PURE__ */ new Set()
 	}), t;
 }, 
-// node_modules/json-renderers-run-instructions/src/v24/registerGlobal/meta.js
+// node_modules/json-renderers-run-instructions/src/v25/registerGlobal/meta.js
 rm = {
 	name: "json-renderers-run-instructions",
-	version: "1.24.1"
+	version: "1.25.1"
 }, 
-// node_modules/json-renderers-run-instructions/src/v24/registerGlobal/index.js
+// node_modules/json-renderers-run-instructions/src/v25/registerGlobal/index.js
 im = (e) => {
 	typeof globalThis < "u" && e && (globalThis.ks ??= {}, globalThis.ks.jsonRenderers ??= {}, globalThis.ks.jsonRenderers.runInstructions ??= {}, globalThis.ks.jsonRenderers.runInstructions.render = {
 		meta: rm,
 		renderFunc: e
 	});
 }, 
-// node_modules/json-renderers-run-instructions/src/v24/index.js
-am = ({ instructionMainKey: e, instructionSubKey: t, data: n, options: r, showLog: i = !1 } = {}) => {
+// node_modules/json-renderers-run-instructions/src/v25/index.js
+am = (e) => {
+	if (!e.baseFromSpec) return [];
+	let t = b[e.baseFromSpec];
+	if (t === void 0) throw Error(`Base spec not found: ${e.baseFromSpec}`);
+	return structuredClone(t);
+}, om = ({ instructionMainKey: e, instructionSubKey: t, data: n, options: r, showLog: i = !1 } = {}) => {
 	let a = ce[e]?.[t];
 	if (!a) throw Error(`Definition not found: ${e}.${t}`);
-	i && console.log("[v24] json-renderers-run-instructions : ", e, t);
-	let o = b[a.baseFromSpec];
-	if (o === void 0) throw Error(`Base spec not found: ${a.baseFromSpec}`);
-	let s = structuredClone(o), c = a["instructions-type"] ?? [], l = r ? nm({ options: r }) : [], u = [...c, ...l];
-	return i && console.log("[v23] instructions : ", u), lp({
-		instructions: u,
-		base: s,
+	i && console.log("[v25] json-renderers-run-instructions : ", e, t);
+	let o = am(a), s = a["instructions-type"] ?? [], c = r ? nm({ options: r }) : [], l = [...s, ...c];
+	return i && console.log("[v25] instructions : ", l), lp({
+		instructions: l,
+		base: o,
 		data: n,
 		showLog: i
 	});
 };
-im(am);
+im(om);
 // node_modules/json-renderers-build-table/src/v63/index.js
-var om = ({ type: e, data: t, columns: n, options: r, targetHtmlId: i, classToApply: a = "", appendPosition: o = "replace", showLog: s }) => y({
-	jsonSpec: am({
+var sm = ({ type: e, data: t, columns: n, options: r, targetHtmlId: i, classToApply: a = "", appendPosition: o = "replace", showLog: s }) => y({
+	jsonSpec: om({
 		instructionMainKey: "table",
 		instructionSubKey: e,
 		data: {
@@ -7715,16 +7873,16 @@ var om = ({ type: e, data: t, columns: n, options: r, targetHtmlId: i, classToAp
 	classToApply: a,
 	showLog: s
 });
-ie(om);
-// src/v23/body/filterRows.js
-var sm = ({ data: e = [], columns: t = [], query: n = "" } = {}) => {
+ie(sm);
+// src/v24/body/filterRows.js
+var cm = ({ data: e = [], columns: t = [], query: n = "" } = {}) => {
 	let r = n.trim().toLowerCase();
 	if (!r) return e;
 	let i = t.map((e) => e?.columnName ?? e?.key).filter(Boolean);
 	return e.filter((e) => (i.length > 0 ? i.map((t) => e?.[t]) : Object.values(e ?? {})).some((e) => e != null && String(e).toLowerCase().includes(r)));
 }, 
-// src/v23/body/attachRowFeatures.js
-cm = ({ rowSpecs: e = [], options: t = {} } = {}) => {
+// src/v24/body/attachRowFeatures.js
+lm = ({ rowSpecs: e = [], options: t = {} } = {}) => {
 	t?.serial && e.forEach((e, t) => {
 		let n = structuredClone(x.buildBodyCell);
 		n.textContent = t + 1, e.children.unshift(n);
@@ -7739,29 +7897,29 @@ cm = ({ rowSpecs: e = [], options: t = {} } = {}) => {
 	for (let [t, n] of r) t === !0 && n && e.forEach((e) => e.children.push(structuredClone(n)));
 	return e;
 }, 
-// src/v23/body/buildBodyRows.js
-lm = ({ data: e = [], columns: t = [], options: n = {} } = {}) => {
+// src/v24/body/buildBodyRows.js
+um = ({ data: e = [], columns: t = [], options: n = {} } = {}) => {
 	let r = td({
 		columns: t,
 		data: e,
 		columnSpec: x.buildBodyCell,
 		rowSpec: x.buildBodyTr
 	});
-	return cm({
+	return lm({
 		rowSpecs: r,
 		options: n
 	}), g(r) ?? [];
 }, 
-// src/v23/body/syncTableBody.js
-um = ({ table: e, targetTbody: t, badge: n = null, query: r = "", emptyStatusText: i = "Showing all records" } = {}) => {
+// src/v24/body/syncTableBody.js
+dm = ({ table: e, targetTbody: t, badge: n = null, query: r = "", emptyStatusText: i = "Showing all records" } = {}) => {
 	if (!e) return [];
-	let a = sm({
+	let a = cm({
 		data: e.data,
 		columns: e.columns,
 		query: r
 	});
 	if (e.state = a, n && (n.textContent = String(r).trim() ? `Showing ${a.length} of ${e.data.length} records` : i), t) {
-		let n = lm({
+		let n = um({
 			data: a,
 			columns: e.columns,
 			options: e.options
@@ -7770,14 +7928,14 @@ um = ({ table: e, targetTbody: t, badge: n = null, query: r = "", emptyStatusTex
 	}
 	return a;
 }, 
-// src/v23/events/stampActionAttrs.js
-dm = [
+// src/v24/events/stampActionAttrs.js
+eh = [
 	["thead th[data-role='sortable-header']", "sort"],
 	[".ks-btn-show", "show"],
 	[".ks-btn-edit", "edit"],
 	[".ks-btn-delete", "delete"]
 ];
-function eh(e, { data: t = [], selectorActions: n = dm } = {}) {
+function th(e, { data: t = [], selectorActions: n = eh } = {}) {
 	if (!e?.querySelectorAll) return e;
 	for (let [t, r] of n) for (let n of e.querySelectorAll(t)) n.getAttribute?.("data-ks-action") || n.setAttribute?.("data-ks-action", r);
 	let r = e.querySelector?.("tbody");
@@ -7786,32 +7944,32 @@ function eh(e, { data: t = [], selectorActions: n = dm } = {}) {
 		r != null && !e.getAttribute?.("data-ks-id") && e.setAttribute?.("data-ks-id", String(r));
 	}), e;
 }
-// src/v23/body/repaint/index.js
-var th = ({ table: e, container: t, data: n, query: r = "" } = {}) => {
+// src/v24/body/repaint/index.js
+var nh = ({ table: e, container: t, data: n, query: r = "" } = {}) => {
 	if (!e || !t) return [];
 	Array.isArray(n) && (e.data = n);
-	let i = t.tagName?.toLowerCase() === "table" ? t : t.querySelector?.("table"), a = um({
+	let i = t.tagName?.toLowerCase() === "table" ? t : t.querySelector?.("table"), a = dm({
 		table: e,
 		targetTbody: i?.querySelector?.("tbody") ?? null,
 		query: r
 	});
-	return eh(i, { data: a }), a;
+	return th(i, { data: a }), a;
 };
-function nh(e) {
+function rh(e) {
 	let t = e?.schema?.fields;
 	if (!Array.isArray(t)) return [];
 	let n = new Set(Array.isArray(e.schema.primaryKey) ? e.schema.primaryKey : e.schema.primaryKey ? [e.schema.primaryKey] : []);
 	return t.filter((e) => e?.name && !n.has(e.name)).map((e) => ({
 		columnName: e.name,
 		label: e.title || (
-		// src/v23/adapters/raka.js
+		// src/v24/adapters/raka.js
 		function(e) {
 			return String(e).replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/[_-]+/g, " ").replace(/^./, (e) => e.toUpperCase());
 		})(e.name),
 		type: e.type
 	}));
 }
-function rh(e = [], t = []) {
+function ih(e = [], t = []) {
 	if (!Array.isArray(e) || t.length === 0) return Array.isArray(e) ? e : [];
 	let n = t.map((e) => e?.columnName ?? e?.key).filter(Boolean);
 	return e.map((e) => {
@@ -7820,13 +7978,13 @@ function rh(e = [], t = []) {
 		return t;
 	});
 }
-// src/v23/events/hookTableClick.js
-var ih = /* @__PURE__ */ new WeakMap();
-function ah(e, t = {}) {
+// src/v24/events/hookTableClick.js
+var ah = /* @__PURE__ */ new WeakMap();
+function oh(e, t = {}) {
 	if (!e || typeof e.addEventListener != "function") return null;
-	let n = ih.has(e);
-	return ih.set(e, t), n || e.addEventListener("click", (t) => {
-		let n = ih.get(e);
+	let n = ah.has(e);
+	return ah.set(e, t), n || e.addEventListener("click", (t) => {
+		let n = ah.get(e);
 		if (!n) return;
 		let r = t.target?.closest?.("[data-ks-action]");
 		if (!r || r.closest?.("table") !== e) return;
@@ -7843,8 +8001,8 @@ function ah(e, t = {}) {
 		});
 	}), e;
 }
-// src/v23/body/sortRows.js
-var oh = ({ data: e, columnName: t, order: n } = {}) => (!Array.isArray(e) || e.length === 0 || !t || e.sort((e, r) => {
+// src/v24/body/sortRows.js
+var sh = ({ data: e, columnName: t, order: n } = {}) => (!Array.isArray(e) || e.length === 0 || !t || e.sort((e, r) => {
 	let i = e?.[t], a = r?.[t];
 	if (i == null && a == null) return 0;
 	if (i == null) return 1;
@@ -7855,22 +8013,22 @@ var oh = ({ data: e, columnName: t, order: n } = {}) => (!Array.isArray(e) || e.
 	});
 	return n === "asc" ? c : -c;
 }), e), 
-// src/v23/events/createDefaultHandlers.js
-sh = ["table-primary", "table-warning"];
-function ch(e = []) {
+// src/v24/events/createDefaultHandlers.js
+ch = ["table-primary", "table-warning"];
+function lh(e = []) {
 	return e.map((e) => e?.columnName ?? e?.key).filter(Boolean);
 }
-function lh(e, t, n) {
+function uh(e, t, n) {
 	typeof CustomEvent == "function" && typeof e?.dispatchEvent == "function" && e.dispatchEvent(new CustomEvent(t, {
 		bubbles: !0,
 		detail: n
 	}));
 }
-function uh(e = {}, t = []) {
-	let n = ch(t);
+function dh(e = {}, t = []) {
+	let n = lh(t);
 	return (n.length > 0 ? n.map((t) => e?.[t]) : Object.values(e ?? {})).filter((e) => e != null && String(e).trim() !== "").slice(0, 2).map(String).join(" · ") || "record";
 }
-function dh({ id: e, row: t, table: n, tableEl: r }) {
+function eg({ id: e, row: t, table: n, tableEl: r }) {
 	let i = t?.closest?.("tbody") ?? r?.querySelector?.("tbody") ?? null, a = i?.children && t ? Array.from(i.children).indexOf(t) : -1, o = null;
 	e != null && (o = n.state?.find?.((t) => String(t?.id) === String(e)) ?? n.data?.find?.((t) => String(t?.id) === String(e)) ?? null), !o && a >= 0 && n.state?.[a] && (o = n.state[a]);
 	let s = r?.closest?.("[data-role='table-parent']"), c = s?.querySelector?.("[data-role='search-input-slot'] input"), l = s?.querySelector?.("[data-role='search-helper-slot'] > *") ?? null, u = c?.value ?? "";
@@ -7882,9 +8040,9 @@ function dh({ id: e, row: t, table: n, tableEl: r }) {
 		query: u
 	};
 }
-function eg({ table: e, rowClass: t, statusVerb: n, callbackName: r, eventName: i }) {
+function tg({ table: e, rowClass: t, statusVerb: n, callbackName: r, eventName: i }) {
 	return ({ action: a, id: o, row: s, button: c, table: l, event: u }) => {
-		let d = dh({
+		let d = eg({
 			id: o,
 			row: s,
 			table: e,
@@ -7892,9 +8050,9 @@ function eg({ table: e, rowClass: t, statusVerb: n, callbackName: r, eventName: 
 		});
 		(function(e, t, n) {
 			e?.children && t?.classList && (Array.from(e.children).forEach((e) => {
-				sh.forEach((t) => e.classList?.remove?.(t));
+				ch.forEach((t) => e.classList?.remove?.(t));
 			}), t.classList.add(n));
-		})(d.tbody, s, t), d.badge && d.record && (d.badge.textContent = `${n}: ${uh(d.record, e.columns)}`);
+		})(d.tbody, s, t), d.badge && d.record && (d.badge.textContent = `${n}: ${dh(d.record, e.columns)}`);
 		let f = {
 			action: a,
 			id: o,
@@ -7907,19 +8065,19 @@ function eg({ table: e, rowClass: t, statusVerb: n, callbackName: r, eventName: 
 			event: u,
 			matchElement: c,
 			...f
-		}), lh(c, i, f);
+		}), uh(c, i, f);
 	};
 }
-function tg(e) {
+function ng(e) {
 	return {
-		show: eg({
+		show: tg({
 			table: e,
 			rowClass: "table-primary",
 			statusVerb: "Selected",
 			callbackName: "onShow",
 			eventName: "ks:table:show"
 		}),
-		edit: eg({
+		edit: tg({
 			table: e,
 			rowClass: "table-warning",
 			statusVerb: "Editing",
@@ -7927,7 +8085,7 @@ function tg(e) {
 			eventName: "ks:table:edit"
 		}),
 		delete: ({ action: t, id: n, row: r, button: i, table: a, event: o }) => {
-			let s = dh({
+			let s = eg({
 				id: n,
 				row: r,
 				table: e,
@@ -7946,19 +8104,19 @@ function tg(e) {
 			});
 			if (l === !1 || typeof l?.then == "function") return;
 			let u = s.record ? e.data.indexOf(s.record) : e.state === e.data ? s.rowIndex : -1;
-			u >= 0 && e.data.splice(u, 1), eh(a, { data: um({
+			u >= 0 && e.data.splice(u, 1), th(a, { data: dm({
 				table: e,
 				targetTbody: s.tbody,
 				badge: s.badge,
 				query: s.query,
 				emptyStatusText: `Showing ${e.data.length} records`
-			}) }), lh(i, "ks:table:delete", c);
+			}) }), uh(i, "ks:table:delete", c);
 		},
 		sort: ({ button: t, table: n, event: r }) => {
 			let i = t?.dataset?.column ?? t?.getAttribute?.("data-column");
 			if (!i) return;
 			let a = e.sortColumn === i && e.sortOrder === "asc" ? "desc" : "asc";
-			e.sortColumn = i, e.sortOrder = a, oh({
+			e.sortColumn = i, e.sortOrder = a, sh({
 				data: e.data,
 				columnName: i,
 				order: a
@@ -7967,13 +8125,13 @@ function tg(e) {
 				let t = e.dataset?.column ?? e.getAttribute?.("data-column"), n = e.querySelector?.("[data-role='sort-indicator']");
 				t === i ? (e.setAttribute?.("data-sort-order", a), n && (n.textContent = a === "asc" ? "↑" : "↓")) : (e.setAttribute?.("data-sort-order", "none"), n && (n.textContent = "⇅"));
 			}
-			let o = dh({
+			let o = eg({
 				id: null,
 				row: null,
 				table: e,
 				tableEl: n
 			});
-			eh(n, { data: um({
+			th(n, { data: dm({
 				table: e,
 				targetTbody: o.tbody,
 				badge: o.badge,
@@ -7989,22 +8147,22 @@ function tg(e) {
 				event: r,
 				matchElement: t,
 				...s
-			}), lh(t, "ks:table:sort", s);
+			}), uh(t, "ks:table:sort", s);
 		}
 	};
 }
-// src/v23/events/hookSearch.js
-var ng = /* @__PURE__ */ new WeakMap();
-function rg(e, t) {
+// src/v24/events/hookSearch.js
+var rg = /* @__PURE__ */ new WeakMap();
+function ig(e, t) {
 	if (!e || typeof e.addEventListener != "function" || !t) return null;
-	let n = ng.has(e);
-	return ng.set(e, t), n || e.addEventListener("input", (t) => {
-		let n = ng.get(e);
+	let n = rg.has(e);
+	return rg.set(e, t), n || e.addEventListener("input", (t) => {
+		let n = rg.get(e);
 		if (!n) return;
 		let r = t.target?.closest?.("[data-role='search-input-slot'] input");
 		if (!r || !e.contains?.(r)) return;
 		let i = e.querySelector?.("table");
-		eh(i, { data: um({
+		th(i, { data: dm({
 			table: n,
 			targetTbody: i?.querySelector?.("tbody") ?? null,
 			badge: e.querySelector?.("[data-role='search-helper-slot'] > *") ?? null,
@@ -8012,15 +8170,15 @@ function rg(e, t) {
 		}) });
 	}), e;
 }
-// src/v23/Table.js
-var ig = class {
+// src/v24/Table.js
+var ag = class {
 	constructor({ data: e = [], raka: t = null, columns: n = [], options: r = {}, actions: i = {}, handlers: a = {} } = {}) {
-		this.raka = t, this.columns = t ? nh(t) : n, this.data = rh(e, this.columns), this.options = r, this.actions = i, this.handlers = a, this.sortColumn = null, this.sortOrder = "none", this.state = this.data, this.targetContainerId = "";
+		this.raka = t, this.columns = t ? rh(t) : n, this.data = ih(e, this.columns), this.options = r, this.actions = i, this.handlers = a, this.sortColumn = null, this.sortOrder = "none", this.state = this.data, this.targetContainerId = "";
 	}
 	render({ targetContainerId: e = "", type: t = "simple", appendPosition: n = "replace", autoHookEvents: r = !0 } = {}) {
 		if (!e) return console.warn("[json-to-dom-table v23] Missing targetContainerId in render()."), null;
 		this.sortColumn = null, this.sortOrder = "none", this.state = this.data, this.targetContainerId = e;
-		let i = om({
+		let i = sm({
 			type: t,
 			data: this.data,
 			columns: this.columns,
@@ -8029,17 +8187,17 @@ var ig = class {
 			appendPosition: n,
 			classToApply: ""
 		}), a = typeof document < "u" ? document.getElementById(e) : null, o = a?.querySelector?.("table") ?? null;
-		return o && (eh(o, { data: this.state }), r && (ah(o, {
-			...tg(this),
+		return o && (th(o, { data: this.state }), r && (oh(o, {
+			...ng(this),
 			...this.handlers
-		}), rg(a, this))), i;
+		}), ig(a, this))), i;
 	}
 	repaintBody({ data: e = this.data, query: t = "" } = {}) {
 		if (typeof document > "u" || !this.targetContainerId) return [];
 		let n = document.getElementById(this.targetContainerId);
 		if (!n) return [];
-		let r = rh(e, this.columns);
-		return th({
+		let r = ih(e, this.columns);
+		return nh({
 			table: this,
 			container: n,
 			data: r,
@@ -8047,7 +8205,7 @@ var ig = class {
 		});
 	}
 };
-// src/v23/index.js
-e(ig);
-var ag = ig;
-export { ig as Table, nh as columnsFromRaka, tg as createDefaultHandlers, ag as default, rg as hookSearch, ah as hookTableClick, rh as normalizeRows, eh as stampActionAttrs };
+// src/v24/index.js
+e(ag);
+var og = ag;
+export { ag as Table, rh as columnsFromRaka, ng as createDefaultHandlers, og as default, ig as hookSearch, oh as hookTableClick, ih as normalizeRows, th as stampActionAttrs };
