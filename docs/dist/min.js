@@ -1,6 +1,6 @@
 // src/v24/meta.js
 var ne = {
-	version: "23.0.0",
+	version: "24.1.1",
 	description: "Table with direct data-ks-action click delegation on <table>"
 }, 
 // src/v24/registerGlobal.js
