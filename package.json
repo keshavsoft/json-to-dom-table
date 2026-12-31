@@ -1,6 +1,6 @@
 {
   "name": "json-to-dom-table",
-  "version": "23.0.0",
+  "version": "24.1.1",
   "description": "Data-package-driven Table renderer (raka + data) with single-listener data-ks-action delegation on <table>",
   "type": "module",
   "main": "src/index.js",
@@ -38,7 +38,7 @@
   "dependencies": {
     "@keshavsoft/json-to-tag": "^1.13.1",
     "declarative-spec": "^1.11.3",
-    "json-renderers-build-table": "^1.63.3",
+    "json-renderers-build-table": "^1.63.4",
     "json-transformer-funcs-two-dimensions": "^1.10.1"
   }
 }
