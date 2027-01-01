@@ -1,31 +1,60 @@
-const tableHandlersMap = new WeakMap();
+const onSaveFunc1 = (inCurrentControl) => {
+    const localClosest = inCurrentControl.closest("tr");
+    const localInputs = localClosest.querySelectorAll("input");
 
-export function hookTableClick(table, handlers = {}) {
+    console.log("localClosest :", localClosest);
+
+};
+
+const onSaveFunc = (inCurrentControl) => {
+    const localClosest = inCurrentControl.closest("tr");
+    const localInputs = localClosest.querySelectorAll("input");
+
+    const inputsObject = Object.fromEntries(
+        [...localInputs].map((input) => [input.name || input.id, input.value])
+    );
+
+    console.log("inputsObject :", inputsObject);
+    return inputsObject;
+};
+
+
+export function hookTableClick(table, handlers = {}, actions = {}) {
     if (!table || typeof table.addEventListener !== "function") return null;
 
-    const alreadyBound = tableHandlersMap.has(table);
-    tableHandlersMap.set(table, handlers);
-    if (alreadyBound) return table;
+    table.addEventListener("click", async (event) => {
+        const localTarget = event.target;
 
-    table.addEventListener("click", (event) => {
-        const activeHandlers = tableHandlersMap.get(table);
-        if (!activeHandlers) return;
 
-        const button = event.target?.closest?.("[data-ks-action]");
-        if (!button || button.closest?.("table") !== table) return;
+        const ksBtnClasses = localTarget
+            ? [...localTarget.classList].filter((cls) => cls.startsWith("ks-btn"))
+            : [];
 
-        const action = button.dataset?.ksAction ?? button.getAttribute?.("data-ks-action");
-        const handler = action ? activeHandlers[action] : undefined;
-        if (typeof handler !== "function") return;
+        switch (ksBtnClasses[0]) {
+            case "ks-btn-show":
+                // handlers.onShow?.({ event, button: localTarget, row });
+                break;
 
-        const row = button.closest?.("tr") ?? null;
-        const id = button.dataset?.ksId
-            ?? button.getAttribute?.("data-ks-id")
-            ?? row?.dataset?.ksId
-            ?? row?.getAttribute?.("data-ks-id")
-            ?? null;
+            case "ks-btn-edit":
+                // handlers.onEdit?.({ event, button: localTarget, row });
+                break;
 
-        handler({ action, id, row, button, table, event });
+            case "ks-btn-delete":
+                // handlers.onDelete?.({ event, button: localTarget, row });
+                break;
+
+            case "ks-btn-save":
+                // handlers.onSave?.({ event, button: localTarget, row });
+
+                const presentRowAsObject = onSaveFunc(localTarget);
+
+                await actions?.onSave({ presentRowAsObject });
+
+                break;
+
+            default:
+                break;
+        };
     });
 
     return table;
