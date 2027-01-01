@@ -23,7 +23,7 @@
     "./v17": "./src/v17/index.js"
   },
   "scripts": {
-    "test": "node --test test/v23.test.js",
+    "test": "node --test test/v23.test.js test/v24.test.js",
     "build": "npx @keshavsoft/build-cli"
   },
   "keywords": [

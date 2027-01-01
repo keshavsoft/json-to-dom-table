@@ -6,6 +6,8 @@ Data-package-driven Table renderer (`v23`) with a **single delegated `click` lis
 
 **[Docs (GitHub Pages)](https://keshavsoft.github.io/json-to-dom-table/)** · **[npm](https://www.npmjs.com/package/json-to-dom-table)** · **[GitHub](https://github.com/keshavsoft/json-to-dom-table)**
 
+**[Monaco stories](https://keshavsoft.github.io/json-to-dom-table/monaco/)** · [V1: Raka to Poka](https://keshavsoft.github.io/json-to-dom-table/monaco/v1/) · [V2: Data Package CRUD](https://keshavsoft.github.io/json-to-dom-table/monaco/v2/) · [V3: Stepwise table assembly](https://keshavsoft.github.io/json-to-dom-table/monaco/v3/) · [V4: Raka → Definition → Poka](https://keshavsoft.github.io/json-to-dom-table/monaco/v4/) · [Studio source](./docs/monaco/)
+
 ---
 
 ## Core Idea (`v23`) — From `columns` to `raka`
@@ -79,7 +81,7 @@ hookTableClick(document.getElementById("table-tag-id"), {
 ## Tests & Build
 
 ```bash
-npm test    # Runs test/v23.test.js
+npm test    # Runs the V23 and V24 regression suites
 npm run build
 ```
 

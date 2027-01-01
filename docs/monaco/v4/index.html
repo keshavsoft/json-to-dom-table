@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>V4 · Raka inputs</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="./styles.css?v=4.4.0" rel="stylesheet">
+</head>
+
+<body>
+    <main class="raka-page container-fluid py-3 px-3 px-xl-4">
+        <header class="mb-3">
+            <a class="small text-decoration-none" href="../">← Monaco stories</a>
+            <p class="text-uppercase small fw-semibold text-primary mt-3 mb-1">Monaco · V4 · Raka</p>
+            <h1 class="h3 mb-2">Supply the table inputs</h1>
+            <p class="text-secondary intro mb-0">
+                Raka supplies the resource schema and rows. Next, choose a declarative definition;
+                Poka will use its base and instructions to build the visible table.
+            </p>
+        </header>
+
+        <section class="handoff-card d-flex flex-wrap align-items-center justify-content-between gap-3 p-3 mb-3">
+            <div>
+                <h2 class="h6 mb-1">Choose the table definition</h2>
+                <p id="status" class="small text-secondary mb-0" role="status">Starting Monaco…</p>
+            </div>
+            <button id="sendButton" class="btn btn-primary" type="button" disabled>Choose definition →</button>
+        </section>
+
+        <section class="row g-3 inputs-grid" aria-label="Raka source inputs">
+            <div class="col-lg-6">
+                <article class="editor-card">
+                    <div class="editor-heading">
+                        <span>Raka · table schema</span>
+                        <span class="editor-badge">SOURCE 01</span>
+                    </div>
+                    <div id="rakaEditor" class="editor-host" aria-label="Raka schema JSON editor"></div>
+                    <div class="editor-footer">Defines the fields, labels, types, and primary key.</div>
+                </article>
+            </div>
+            <div class="col-lg-6">
+                <article class="editor-card">
+                    <div class="editor-heading">
+                        <span>Rows · supplied data</span>
+                        <span class="editor-badge">SOURCE 02</span>
+                    </div>
+                    <div id="rowsEditor" class="editor-host" aria-label="Rows JSON editor"></div>
+                    <div class="editor-footer">Provides the records that the builder steps will consume.</div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        window.require = {
+            paths: {
+                vs: "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs"
+            }
+        };
+        window.MonacoEnvironment = {
+            getWorkerUrl: function () {
+                const workerMain = "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/base/worker/workerMain.js";
+                const workerSource = "self.MonacoEnvironment = { baseUrl: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/' }; importScripts('" + workerMain + "');";
+                return "data:text/javascript;charset=utf-8," + encodeURIComponent(workerSource);
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+    <script type="module" src="./js/raka.js?v=4.1.0"></script>
+</body>
+
+</html>

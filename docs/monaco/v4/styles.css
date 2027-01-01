@@ -1,0 +1,254 @@
+body {
+    min-height: 100vh;
+    background: #f4f7fb;
+}
+
+.intro {
+    max-width: 860px;
+}
+
+.editor-card,
+.handoff-card,
+.builder-card {
+    border: 1px solid #dce3ed;
+    border-radius: 0.8rem;
+    background: #fff;
+    box-shadow: 0 6px 22px rgb(31 45 61 / 5%);
+}
+
+.editor-card {
+    display: flex;
+    min-height: 360px;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.raka-page {
+    display: flex;
+    height: 100vh;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.raka-page .inputs-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin-bottom: 0;
+}
+
+.raka-page .editor-card {
+    height: 100%;
+    min-height: 0;
+}
+
+.editor-heading,
+.editor-footer {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 0.9rem;
+}
+
+.editor-heading {
+    min-height: 46px;
+    border-bottom: 1px solid #e8edf3;
+    font-size: 0.88rem;
+    font-weight: 650;
+}
+
+.editor-footer {
+    min-height: 40px;
+    border-top: 1px solid #edf0f4;
+    background: #fbfcfe;
+    color: #64748b;
+    font-size: 0.72rem;
+}
+
+.editor-badge {
+    padding: 0.2rem 0.5rem;
+    border: 1px solid #e0e7f0;
+    border-radius: 999px;
+    background: #f7f9fc;
+    color: #64748b;
+    font-size: 0.62rem;
+    font-weight: 750;
+    letter-spacing: 0.06em;
+}
+
+.editor-host {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.handoff-card,
+.builder-card,
+.definition-card,
+.table-preview {
+    padding: 1rem;
+    border: 1px solid #dce3ed;
+    border-radius: 0.8rem;
+    background: #fff;
+    box-shadow: 0 6px 22px rgb(31 45 61 / 5%);
+}
+
+.poka-page .definition-card,
+.poka-page .builder-card,
+.poka-page .table-preview {
+    padding: 0.75rem;
+}
+
+.poka-page .builder-card,
+.poka-page .table-preview {
+    height: 100%;
+}
+
+.definition-json {
+    max-height: 270px;
+    overflow: auto;
+    padding: 0.85rem;
+    border: 1px solid #e1e8f0;
+    border-radius: 0.5rem;
+    background: #f7f9fc;
+    color: #334155;
+    font-size: 0.75rem;
+}
+
+.section-kicker {
+    color: #2563eb;
+    font-size: 0.65rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.table-preview {
+    min-height: 300px;
+    background: #fbfdff;
+}
+
+#tableTarget > [data-role="table-parent"] {
+    min-width: 100%;
+}
+
+#table {
+    min-width: 640px;
+    height: 180px;
+}
+
+#table [data-role="table-header-row"] th {
+    white-space: nowrap;
+}
+
+.base-placeholder {
+    color: #64748b;
+    font-size: 0.78rem;
+    font-style: italic;
+    text-align: center;
+}
+
+#table [data-role="table-header-row"] .base-placeholder {
+    color: #dbeafe;
+}
+
+.step-list {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.step-button {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+    min-height: 50px;
+    padding: 0.35rem 0.55rem;
+    text-align: left;
+}
+
+.step-button strong,
+.step-button small {
+    display: block;
+}
+
+.step-button small {
+    margin-top: 0.12rem;
+    color: #64748b;
+    font-size: 0.7rem;
+}
+
+.step-button.btn-success small {
+    color: #e8fff3;
+}
+
+.step-index {
+    display: inline-grid;
+    width: 2rem;
+    height: 2rem;
+    flex: 0 0 2rem;
+    place-items: center;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.step-details {
+    min-height: 2.6rem;
+    padding: 0.55rem;
+    border-left: 3px solid #93c5fd;
+    border-radius: 0.25rem;
+    background: #f3f8ff;
+    color: #475569;
+    font-size: 0.78rem;
+}
+
+.poka-page .builder-card {
+    min-height: 0;
+}
+
+.poka-page .table-preview {
+    min-height: 300px;
+}
+
+@media (max-width: 575.98px) {
+    .editor-card {
+        min-height: 330px;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .raka-page {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+    }
+
+    .raka-page .inputs-grid {
+        flex: initial;
+        margin-bottom: 1rem;
+    }
+
+    .raka-page .editor-card {
+        height: auto;
+        min-height: 330px;
+    }
+}
+
+@media (max-height: 700px) and (min-width: 992px) {
+    .raka-page {
+        padding-block: 0.5rem !important;
+    }
+
+    .raka-page > header {
+        margin-bottom: 0.5rem !important;
+    }
+
+    .raka-page .handoff-card {
+        margin-bottom: 0.5rem !important;
+        padding: 0.65rem !important;
+    }
+}

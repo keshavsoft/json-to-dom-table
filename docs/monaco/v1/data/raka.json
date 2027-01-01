@@ -1,0 +1,31 @@
+{
+    "name": "vouchers",
+    "type": "table",
+    "schema": {
+        "fields": [
+            {
+                "name": "id",
+                "type": "integer",
+                "title": "ID"
+            },
+            {
+                "name": "voucherNumber",
+                "type": "string",
+                "title": "Voucher number"
+            },
+            {
+                "name": "voucherDate",
+                "type": "date",
+                "title": "Date"
+            },
+            {
+                "name": "reference",
+                "type": "string",
+                "title": "Reference"
+            }
+        ],
+        "primaryKey": [
+            "id"
+        ]
+    }
+}

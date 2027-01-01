@@ -1,0 +1,15 @@
+[
+  {
+    "id": "line-001",
+    "voucherId": "voucher-001",
+    "accountName": "Sales",
+    "description": "Opening entry",
+    "amount": 1250.5
+  },
+  {
+    "id": "line-002",
+    "voucherId": "voucher-001",
+    "accountName": "Cash",
+    "amount": 1250.5
+  }
+]

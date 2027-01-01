@@ -64,7 +64,7 @@ class Table {
                     ...createDefaultHandlers(this),
                     ...this.handlers
                 };
-                hookTableClick(tableEl, actionHandlers, this.actions);
+                hookTableClick(tableEl, actionHandlers);
                 hookSearch(container, this);
             }
         }

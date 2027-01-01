@@ -1,0 +1,194 @@
+body {
+    min-height: 100vh;
+    background: #f4f7fb;
+}
+
+.story-intro {
+    max-width: 860px;
+}
+
+.story-step,
+.workspace-card,
+.editor-card,
+.story-code {
+    border: 1px solid #dce3ed;
+    border-radius: 0.8rem;
+    background: #fff;
+    box-shadow: 0 6px 22px rgb(31 45 61 / 5%);
+}
+
+.story-step {
+    padding: 0.85rem 1rem;
+}
+
+.story-step strong {
+    display: block;
+    margin: 0.2rem 0;
+}
+
+.story-step p {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.82rem;
+}
+
+.story-step-active {
+    border-color: #9dc3ff;
+    background: #f3f8ff;
+}
+
+.step-number,
+.section-kicker {
+    color: #2563eb;
+    font-size: 0.67rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.editor-card {
+    display: flex;
+    min-height: 420px;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.editor-heading,
+.editor-footer {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 0.9rem;
+}
+
+.editor-heading {
+    min-height: 46px;
+    border-bottom: 1px solid #e8edf3;
+    font-size: 0.88rem;
+    font-weight: 650;
+}
+
+.editor-footer {
+    min-height: 40px;
+    border-top: 1px solid #edf0f4;
+    background: #fbfcfe;
+    color: #64748b;
+    font-size: 0.72rem;
+}
+
+.editor-badge {
+    padding: 0.2rem 0.5rem;
+    border: 1px solid #e0e7f0;
+    border-radius: 999px;
+    background: #f7f9fc;
+    color: #64748b;
+    font-size: 0.62rem;
+    font-weight: 750;
+    letter-spacing: 0.06em;
+}
+
+.editor-host {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.contract-row {
+    display: grid;
+    grid-template-columns: minmax(100px, 0.8fr) minmax(0, 1.5fr);
+    gap: 0.75rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.contract-label {
+    color: #64748b;
+    font-size: 0.76rem;
+    font-weight: 650;
+}
+
+.contract-value {
+    overflow-wrap: anywhere;
+}
+
+.field-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.24rem 0.5rem;
+    border: 1px solid #dbeafe;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 0.72rem;
+}
+
+.field-chip-primary {
+    border-color: #fde68a;
+    background: #fffbeb;
+    color: #92400e;
+}
+
+.record-form {
+    padding: 0.85rem;
+    border: 1px solid #dbeafe;
+    border-radius: 0.65rem;
+    background: #f8fbff;
+}
+
+.record-form .form-label {
+    margin-bottom: 0.2rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.field-description {
+    display: block;
+    margin-top: 0.15rem;
+    color: #64748b;
+    font-size: 0.68rem;
+}
+
+.table-responsive {
+    min-height: 88px;
+}
+
+.table-responsive table {
+    margin-bottom: 0;
+}
+
+.story-code {
+    overflow: hidden;
+}
+
+.story-code pre {
+    overflow: auto;
+    margin-top: 0.5rem;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    background: #101827;
+    color: #d7e3f4;
+    font-size: 0.75rem;
+}
+
+.story-code-current {
+    border-color: #a7f3d0;
+}
+
+@media (max-width: 1199.98px) {
+    .editor-card {
+        min-height: 360px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .contract-row {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+    }
+
+    .editor-card {
+        min-height: 310px;
+    }
+}

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>V2 · Data Package to CRUD</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="./styles.css" rel="stylesheet">
+</head>
+
+<body>
+    <main class="container-fluid py-3 px-3 px-xl-4">
+        <header class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-3">
+            <div>
+                <a class="small text-decoration-none" href="../">← V1 · Raka to render</a>
+                <p class="text-uppercase small fw-semibold text-primary mt-3 mb-1">Monaco · V2</p>
+                <h1 class="h3 mb-2">From supplied JSON to a Raka-driven CRUD table</h1>
+                <p class="text-secondary mb-0 story-intro">
+                    We first thought each table needed a hand-written <code>columns</code> array. The voucher story changed that:
+                    the data package already describes fields, keys, constraints, and relationships. Select a resource;
+                    V2 passes that resource as <code>raka</code> alongside its supplied rows.
+                </p>
+            </div>
+            <span class="badge rounded-pill text-bg-primary mt-1">V1 stays as-is</span>
+        </header>
+
+        <section class="row g-2 mb-3" aria-label="How the table story evolved">
+            <div class="col-md-4">
+                <article class="story-step h-100">
+                    <span class="step-number">01 · Supplied JSON</span>
+                    <strong>Records are the data</strong>
+                    <p>Voucher headers and voucher lines arrive as separate row collections.</p>
+                </article>
+            </div>
+            <div class="col-md-4">
+                <article class="story-step h-100">
+                    <span class="step-number">02 · Data Package</span>
+                    <strong>Describe the contract once</strong>
+                    <p>Fields, primary keys, constraints, and foreign keys live beside the data.</p>
+                </article>
+            </div>
+            <div class="col-md-4">
+                <article class="story-step story-step-active h-100">
+                    <span class="step-number">03 · Raka to CRUD</span>
+                    <strong>The resource replaces manual columns</strong>
+                    <p>The selected resource is passed directly to <code>Table</code> as <code>raka</code>.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="workspace-card p-3 mb-3">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
+                <div>
+                    <h2 class="h5 mb-1">Choose the table resource</h2>
+                    <p class="small text-secondary mb-0">Both resources come from the same editable Data Package JSON.</p>
+                </div>
+                <div class="d-flex flex-wrap align-items-end gap-2">
+                    <div>
+                        <label for="resourceSelect" class="form-label small fw-semibold mb-1">Resource / Raka</label>
+                        <select id="resourceSelect" class="form-select form-select-sm"></select>
+                    </div>
+                    <button id="renderButton" class="btn btn-primary btn-sm" type="button" disabled>
+                        Use Raka and render
+                    </button>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-xl-7">
+                    <div class="editor-card">
+                        <div class="editor-heading">
+                            <span>Open Data Package</span>
+                            <span class="editor-badge">DATAPACKAGE JSON</span>
+                        </div>
+                        <div id="packageEditor" class="editor-host" aria-label="Data Package JSON editor"></div>
+                        <div class="editor-footer">Select a resource from <code>resources</code>; its schema becomes Raka.</div>
+                    </div>
+                </div>
+                <div class="col-xl-5">
+                    <div class="editor-card">
+                        <div class="editor-heading">
+                            <span id="rowsHeading">Supplied records</span>
+                            <span class="editor-badge">ROWS JSON</span>
+                        </div>
+                        <div id="rowsEditor" class="editor-host" aria-label="Selected resource rows JSON editor"></div>
+                        <div class="editor-footer">CRUD changes stay in this browser session; Reset restores the sample.</div>
+                    </div>
+                </div>
+            </div>
+            <div id="status" class="small text-secondary mt-3" role="status" aria-live="polite">
+                Starting Monaco…
+            </div>
+        </section>
+
+        <section class="row g-3 mb-3">
+            <div class="col-lg-5">
+                <article class="workspace-card h-100 p-3">
+                    <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                        <div>
+                            <span class="section-kicker">Selected resource</span>
+                            <h2 id="contractName" class="h5 mb-0">Choose a resource</h2>
+                        </div>
+                        <span id="resourceType" class="badge text-bg-light border text-secondary">Raka</span>
+                    </div>
+                    <p id="contractSummary" class="small text-secondary mb-3"></p>
+                    <div class="contract-row">
+                        <span class="contract-label">Primary key</span>
+                        <div id="primaryKeys" class="small">—</div>
+                    </div>
+                    <div class="contract-row">
+                        <span class="contract-label">Foreign keys</span>
+                        <div id="foreignKeys" class="small">—</div>
+                    </div>
+                    <div class="contract-row border-0 pb-0">
+                        <span class="contract-label">Columns derived from fields</span>
+                        <div id="derivedColumns" class="d-flex flex-wrap gap-1"></div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-lg-7">
+                <article class="workspace-card p-3 h-100">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                        <div>
+                            <span class="section-kicker">CRUD · in-memory demo</span>
+                            <h2 class="h5 mb-0">Create and update from the selected schema</h2>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button id="addRecordButton" class="btn btn-outline-primary btn-sm" type="button" disabled>
+                                Add record
+                            </button>
+                            <button id="resetButton" class="btn btn-outline-secondary btn-sm" type="button" disabled>
+                                Reset sample
+                            </button>
+                        </div>
+                    </div>
+                    <form id="recordForm" class="record-form d-none" novalidate>
+                        <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                            <h3 id="formTitle" class="h6 mb-0">New record</h3>
+                            <button id="cancelFormButton" class="btn btn-link btn-sm p-0" type="button">Cancel</button>
+                        </div>
+                        <p class="small text-secondary mb-2">Raka primary keys are generated for new rows and stay unchanged during edits.</p>
+                        <div id="formFields" class="row g-2"></div>
+                        <div class="d-flex justify-content-end mt-3">
+                            <button class="btn btn-primary btn-sm" type="submit">Save record</button>
+                        </div>
+                    </form>
+                    <div id="crudHelp" class="small text-secondary">
+                        Render a resource to read its rows. Use the row buttons to edit or delete; Add record uses the same
+                        field definitions and required constraints from Raka.
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="workspace-card p-3 mb-3">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <div>
+                    <span class="section-kicker">Read · Update · Delete</span>
+                    <h2 class="h5 mb-0">Table generated from the selected Raka resource</h2>
+                </div>
+                <span id="rowCount" class="badge text-bg-light border text-secondary">Not rendered</span>
+            </div>
+            <div id="tableContainer" class="table-responsive"></div>
+            <div id="actionStatus" class="small text-secondary mt-2" aria-live="polite"></div>
+        </section>
+
+        <section class="row g-3">
+            <div class="col-lg-6">
+                <article class="story-code h-100 p-3">
+                    <span class="section-kicker">What we first considered</span>
+                    <h2 class="h6 mt-1">Hand-maintained columns</h2>
+                    <pre class="mb-0"><code>columns: [
+  { columnName: "voucherNumber", label: "Voucher number" },
+  { columnName: "voucherDate", label: "Date" }
+]</code></pre>
+                </article>
+            </div>
+            <div class="col-lg-6">
+                <article class="story-code story-code-current h-100 p-3">
+                    <span class="section-kicker">What V2 does</span>
+                    <h2 class="h6 mt-1">Pass the resource as Raka</h2>
+                    <pre class="mb-0"><code>const raka = datapackage.resources.find(
+  (resource) => resource.name === selectedName
+);
+new Table({ data, raka, actions }).render(...);</code></pre>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        window.require = {
+            paths: {
+                vs: "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs"
+            }
+        };
+        window.MonacoEnvironment = {
+            getWorkerUrl: function () {
+                const workerMain = "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/base/worker/workerMain.js";
+                const workerSource = "self.MonacoEnvironment = { baseUrl: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/' }; importScripts('" + workerMain + "');";
+                return "data:text/javascript;charset=utf-8," + encodeURIComponent(workerSource);
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+    <script type="module" src="./js/index.js?v=2.0.0"></script>
+</body>
+
+</html>

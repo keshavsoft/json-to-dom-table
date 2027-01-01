@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Monaco stories · json-to-dom-table</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            min-height: 100vh;
+            background: #f4f7fb;
+        }
+
+        .story-card {
+            height: 100%;
+            border: 1px solid #dce3ed;
+            border-radius: 0.9rem;
+            background: #fff;
+            box-shadow: 0 8px 26px rgb(31 45 61 / 6%);
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container py-5" style="max-width: 1080px;">
+        <header class="mb-4">
+            <a class="small text-decoration-none" href="../index.html">← json-to-dom-table docs</a>
+            <p class="text-uppercase small fw-semibold text-primary mt-4 mb-2">Monaco stories</p>
+            <h1 class="h2 mb-2">Four views of building a table</h1>
+            <p class="text-secondary mb-0">Each version keeps its own workspace and explains a different part of the table story.</p>
+        </header>
+
+        <section class="row g-3">
+            <div class="col-lg-3">
+                <article class="story-card p-4">
+                    <span class="badge text-bg-light border text-secondary mb-3">V1 · Raka to Poka</span>
+                    <h2 class="h5">Inspect the render pipeline</h2>
+                    <p class="small text-secondary">Edit a Raka resource and rows, then inspect schema discovery, normalization, and V24 rendering.</p>
+                    <a class="btn btn-outline-primary btn-sm" href="./v1/">Open V1</a>
+                </article>
+            </div>
+            <div class="col-lg-3">
+                <article class="story-card p-4">
+                    <span class="badge text-bg-light border text-secondary mb-3">V2 · Data Package CRUD</span>
+                    <h2 class="h5">Explore the data contract</h2>
+                    <p class="small text-secondary">Choose vouchers or voucher lines and use the selected resource as Raka for in-memory CRUD.</p>
+                    <a class="btn btn-outline-primary btn-sm" href="./v2/">Open V2</a>
+                </article>
+            </div>
+            <div class="col-lg-3">
+                <article class="story-card p-4 border-primary-subtle">
+                    <span class="badge text-bg-primary mb-3">V3 · Stepwise assembly</span>
+                    <h2 class="h5">Watch the table take shape</h2>
+                    <p class="small text-secondary">Start with prepared HTML plus Raka and JSON inputs. Click through colgroup, header, body, and footer.</p>
+                    <a class="btn btn-primary btn-sm" href="./v3/">Open V3</a>
+                </article>
+            </div>
+            <div class="col-lg-3">
+                <article class="story-card p-4 border-primary-subtle">
+                    <span class="badge text-bg-primary mb-3">V4 · Raka to Poka</span>
+                    <h2 class="h5">Focus on builder steps</h2>
+                    <p class="small text-secondary">Supply inputs in Raka, choose a table definition, then watch Poka build that table step by step.</p>
+                    <a class="btn btn-primary btn-sm" href="./v4/">Open V4</a>
+                </article>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

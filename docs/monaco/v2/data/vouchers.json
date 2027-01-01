@@ -1,0 +1,13 @@
+[
+  {
+    "id": "voucher-001",
+    "voucherNumber": "VCH-001",
+    "voucherDate": "2026-12-31",
+    "reference": "INV-101"
+  },
+  {
+    "id": "voucher-002",
+    "voucherNumber": "VCH-002",
+    "voucherDate": "2026-12-31"
+  }
+]

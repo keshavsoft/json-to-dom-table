@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>V4 · Poka table builder</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../styles.css?v=4.4.0" rel="stylesheet">
+</head>
+
+<body>
+    <main class="poka-page container-fluid py-2 px-3 px-xl-4">
+        <header class="mb-2">
+            <a class="small text-decoration-none" href="../definitions/">← Definitions</a>
+            <p class="text-uppercase small fw-semibold text-primary mt-2 mb-1">Monaco · V4 · Poka</p>
+            <h1 class="h3 mb-1">Build the selected table</h1>
+            <p class="text-secondary intro mb-0">
+                Run Base first, then follow the numbered instructions declared by this definition.
+            </p>
+        </header>
+
+        <section class="definition-card mb-2" aria-label="Selected definition">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <span id="sourceState" class="badge text-bg-secondary">Waiting for source</span>
+                <span class="small text-secondary">Definition</span>
+                <code id="definitionPath">—</code>
+                <span class="small text-secondary">Base</span>
+                <code id="baseName">—</code>
+            </div>
+            <p id="definitionInstructions" class="small text-secondary mt-2 mb-0">Waiting for selected instructions.</p>
+        </section>
+
+        <div class="row g-3">
+            <section class="col-lg-4" aria-label="Base and definition instructions">
+                <div class="builder-card h-100">
+                    <h2 class="h5 mb-1">Definition steps</h2>
+                    <p class="small text-secondary mb-2">Buttons mirror the selected JSON.</p>
+                    <div class="step-list">
+                        <button id="baseButton" class="btn btn-outline-primary step-button" type="button" disabled>
+                            <span class="step-index">00</span>
+                            <span><strong>Base</strong><small id="baseStepDetail">Waiting for definition.</small></span>
+                        </button>
+                        <div id="stepList" class="step-list" aria-label="Numbered definition instructions"></div>
+                    </div>
+                    <button id="restartButton" class="btn btn-outline-secondary btn-sm mt-3" type="button" disabled>
+                        Restart from Base
+                    </button>
+                    <div id="stepDetails" class="step-details mt-3" aria-live="polite">
+                        Send Raka inputs and choose a definition to begin.
+                    </div>
+                    <p id="status" class="small text-secondary mt-2 mb-0" role="status">Waiting for source and definition.</p>
+                </div>
+            </section>
+
+            <section class="col-lg-8" aria-label="Generated table">
+                <div class="table-preview h-100">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                        <div>
+                            <span class="section-kicker">Live target</span>
+                            <h2 class="h5 mb-0">The same table after each step</h2>
+                        </div>
+                        <code>&lt;table id="table"&gt;</code>
+                    </div>
+                    <p id="baseNotice" class="small text-secondary mb-2">Run Base to mount the selected declarative spec.</p>
+                    <div id="tableTarget" class="table-responsive"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script type="module" src="./js/index.js?v=4.8.0"></script>
+</body>
+
+</html>

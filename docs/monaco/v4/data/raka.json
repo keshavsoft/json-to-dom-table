@@ -1,0 +1,62 @@
+{
+  "name": "voucherLines",
+  "type": "table",
+  "description": "Voucher grid line items.",
+  "schema": {
+    "fields": [
+      {
+        "name": "id",
+        "type": "string",
+        "title": "Line ID",
+        "constraints": {
+          "required": true
+        }
+      },
+      {
+        "name": "voucherId",
+        "type": "string",
+        "title": "Voucher ID",
+        "constraints": {
+          "required": true
+        }
+      },
+      {
+        "name": "accountName",
+        "type": "string",
+        "title": "Account",
+        "constraints": {
+          "required": true
+        }
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "title": "Narration"
+      },
+      {
+        "name": "amount",
+        "type": "number",
+        "title": "Amount",
+        "constraints": {
+          "required": true
+        }
+      }
+    ],
+    "primaryKey": [
+      "id"
+    ],
+    "foreignKeys": [
+      {
+        "fields": [
+          "voucherId"
+        ],
+        "reference": {
+          "resource": "vouchers",
+          "fields": [
+            "id"
+          ]
+        }
+      }
+    ]
+  }
+}

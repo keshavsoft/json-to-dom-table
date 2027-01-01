@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>V3 · Stepwise table assembly</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="./styles.css" rel="stylesheet">
+</head>
+
+<body>
+    <main class="container-fluid py-3 px-3 px-xl-4">
+        <header class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-3">
+            <div>
+                <a class="small text-decoration-none" href="../">← Monaco stories</a>
+                <p class="text-uppercase small fw-semibold text-primary mt-3 mb-1">Monaco · V3</p>
+                <h1 class="h3 mb-2">Build the table one section at a time</h1>
+                <p class="text-secondary mb-0 intro">
+                    The HTML table shell is already here. Raka describes its fields; JSON supplies its records.
+                    Prepare those two inputs, then click each instruction to add the matching section to the DOM.
+                </p>
+            </div>
+            <span class="badge rounded-pill text-bg-primary mt-1">Raka, not manual columns</span>
+        </header>
+
+        <section class="story-strip d-flex flex-wrap align-items-center gap-2 mb-3" aria-label="Declarative table definition">
+            <span class="small text-secondary">Definition path</span>
+            <code>table</code>
+            <span class="text-secondary" aria-hidden="true">/</span>
+            <code>withFooter</code>
+            <span class="small text-secondary ms-lg-2">Base:</span>
+            <code>tableWithFooter</code>
+            <span class="small text-secondary ms-lg-2">Instructions:</span>
+            <code>buildColgroup · buildHeader · buildBody · buildFooter</code>
+            <span class="small text-secondary ms-lg-2">V3 reveals them in HTML order.</span>
+        </section>
+
+        <section class="row g-3 mb-3">
+            <div class="col-xl-6">
+                <article class="editor-card">
+                    <div class="editor-heading">
+                        <span>Raka · table schema</span>
+                        <span class="editor-badge">INPUT 01</span>
+                    </div>
+                    <div id="rakaEditor" class="editor-host" aria-label="Raka schema JSON editor"></div>
+                    <div class="editor-footer">Fields, labels, types, and primary key come from this resource.</div>
+                </article>
+            </div>
+            <div class="col-xl-6">
+                <article class="editor-card">
+                    <div class="editor-heading">
+                        <span>JSON · supplied rows</span>
+                        <span class="editor-badge">INPUT 02</span>
+                    </div>
+                    <div id="rowsEditor" class="editor-host" aria-label="Table rows JSON editor"></div>
+                    <div class="editor-footer">A missing optional value is normalized before the body is built.</div>
+                </article>
+            </div>
+        </section>
+
+        <section class="workspace-card p-3 mb-3">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+                <div>
+                    <h2 class="h5 mb-1">Follow the builder instructions</h2>
+                    <p id="inputSummary" class="small text-secondary mb-0">Starting Monaco…</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <button id="prepareButton" class="btn btn-primary btn-sm" type="button" disabled>Prepare inputs</button>
+                    <button id="resetButton" class="btn btn-outline-secondary btn-sm" type="button" disabled>Reset steps</button>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-xl-4">
+                    <div class="step-list">
+                        <button id="colgroupStep" class="btn btn-outline-primary step-button" type="button" disabled>
+                            <span class="step-index">01</span>
+                            <span><strong>Add colgroup</strong><small>buildColgroup · Raka fields</small></span>
+                        </button>
+                        <button id="headerStep" class="btn btn-outline-primary step-button" type="button" disabled>
+                            <span class="step-index">02</span>
+                            <span><strong>Add header</strong><small>buildHeader · field labels</small></span>
+                        </button>
+                        <button id="bodyStep" class="btn btn-outline-primary step-button" type="button" disabled>
+                            <span class="step-index">03</span>
+                            <span><strong>Add body</strong><small>buildBody · JSON rows × fields</small></span>
+                        </button>
+                        <button id="footerStep" class="btn btn-outline-primary step-button" type="button" disabled>
+                            <span class="step-index">04</span>
+                            <span><strong>Add footer</strong><small>buildFooter · row count and totals</small></span>
+                        </button>
+                    </div>
+                    <div id="stepDetails" class="step-details mt-3" aria-live="polite">
+                        Prepare the two JSON inputs to enable the first builder instruction.
+                    </div>
+                    <div id="status" class="small text-secondary mt-2" role="status">Waiting for inputs.</div>
+                </div>
+
+                <div class="col-xl-8">
+                    <div class="table-preview">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                            <div>
+                                <span class="section-kicker">Prepared HTML target</span>
+                                <h2 class="h6 mb-0">Each click appends one real table section</h2>
+                            </div>
+                            <div class="d-flex flex-wrap gap-1" aria-label="DOM sections added">
+                                <span id="colgroupBadge" class="dom-badge">colgroup</span>
+                                <span id="headerBadge" class="dom-badge">thead</span>
+                                <span id="bodyBadge" class="dom-badge">tbody</span>
+                                <span id="footerBadge" class="dom-badge">tfoot</span>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table id="builtTable" class="table table-sm table-striped align-middle mb-0">
+                                <caption class="caption-top small text-secondary">V3 output · table element is prebuilt; sections are added by the steps.</caption>
+                            </table>
+                        </div>
+                        <div class="html-hint mt-2"><code>&lt;table id="builtTable"&gt; ... &lt;/table&gt;</code></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="row g-3">
+            <div class="col-lg-6">
+                <article class="story-note h-100 p-3">
+                    <span class="section-kicker">The schema's job</span>
+                    <p class="small mb-0">Raka supplies the visible fields and labels. Its primary key stays in each record for identity, but is not shown as a table column.</p>
+                </article>
+            </div>
+            <div class="col-lg-6">
+                <article class="story-note h-100 p-3">
+                    <span class="section-kicker">The data's job</span>
+                    <p class="small mb-0">The row JSON supplies cell values. The footer step demonstrates a record count and totals for numeric fields.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        window.require = {
+            paths: {
+                vs: "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs"
+            }
+        };
+        window.MonacoEnvironment = {
+            getWorkerUrl: function () {
+                const workerMain = "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/base/worker/workerMain.js";
+                const workerSource = "self.MonacoEnvironment = { baseUrl: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/' }; importScripts('" + workerMain + "');";
+                return "data:text/javascript;charset=utf-8," + encodeURIComponent(workerSource);
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+    <script type="module" src="./js/index.js?v=3.0.0"></script>
+</body>
+
+</html>

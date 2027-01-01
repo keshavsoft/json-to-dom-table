@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>V4 · Table definitions</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../styles.css?v=4.4.0" rel="stylesheet">
+</head>
+
+<body>
+    <main class="container py-4" style="max-width: 980px;">
+        <header class="mb-4">
+            <a class="small text-decoration-none" href="../">← Raka inputs</a>
+            <p class="text-uppercase small fw-semibold text-primary mt-4 mb-1">Monaco · V4 · Definitions</p>
+            <h1 class="h3 mb-2">Choose the table recipe</h1>
+            <p class="text-secondary intro mb-0">
+                Select a subkey directly from <code>definitions.table</code>. Inspect its base and declared
+                instruction steps before sending that exact choice to Poka.
+            </p>
+        </header>
+
+        <section class="builder-card">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
+                <div class="flex-grow-1">
+                    <label class="form-label fw-semibold" for="definitionSelect">Table definition</label>
+                    <select id="definitionSelect" class="form-select" disabled>
+                        <option>Loading definitions…</option>
+                    </select>
+                </div>
+                <button id="useDefinitionButton" class="btn btn-primary" type="button" disabled>Build in Poka →</button>
+            </div>
+            <div id="definitionSource" class="definition-source small text-secondary mb-3">
+            Loading the declarative definitions and base specs from CDN…
+            </div>
+            <div class="definition-summary row g-3 mb-3">
+                <div class="col-md-4">
+                    <span class="section-kicker">Definition path</span>
+                    <div id="definitionPath" class="fw-semibold">—</div>
+                </div>
+                <div class="col-md-4">
+                    <span class="section-kicker">Base from spec</span>
+                    <div id="baseName" class="fw-semibold">—</div>
+                </div>
+                <div class="col-md-4">
+                    <span class="section-kicker">Instructions</span>
+                    <div id="instructionNames" class="fw-semibold">—</div>
+                </div>
+            </div>
+            <details open>
+                <summary class="small fw-semibold">View selected definition JSON</summary>
+                <pre id="definitionJson" class="definition-json mt-2 mb-0" aria-live="polite"></pre>
+            </details>
+            <details class="mt-2">
+                <summary class="small fw-semibold">View resolved base spec JSON</summary>
+                <pre id="baseJson" class="definition-json mt-2 mb-0" aria-live="polite"></pre>
+            </details>
+            <p id="status" class="small text-secondary mt-3 mb-0" role="status">Checking for Raka source…</p>
+        </section>
+    </main>
+
+    <script type="module" src="./js/index.js?v=4.3.0"></script>
+</body>
+
+</html>
